@@ -11,8 +11,12 @@ class VarianHargaController extends Controller
     /** Kelola varian harga (30). FR-2.7 */
     public function index()
     {
-        // TODO: lengkapi data untuk view
-        return view('admin.harga.index');
+        // Ambil semua produk beserta kategori dan varian harganya, diurutkan nama produk
+        $produk = \App\Models\Produk::with(['kategori', 'varian'])
+            ->orderBy('nama_produk')
+            ->get();
+
+        return view('admin.harga.index', compact('produk'));
     }
 
     /** Tambah varian. FR-2.7 */
