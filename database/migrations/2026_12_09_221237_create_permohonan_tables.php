@@ -1,4 +1,4 @@
-<?php
+git restore database/migrations/2026_12_09_151316_create_ekspedisi_table.php<?php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
