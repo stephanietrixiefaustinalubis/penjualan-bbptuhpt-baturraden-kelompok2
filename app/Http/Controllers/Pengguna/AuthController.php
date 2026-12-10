@@ -30,7 +30,7 @@ class AuthController extends Controller
             'password'    => $data['kata_sandi'],
             'peran'       => 'pelanggan',
             'status_akun' => 'aktif',
-        ], $request->boolean('remember'));
+        ]);
 
         if (! $berhasil) {
             return back()
@@ -62,7 +62,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('beranda')
-            ->with('status', 'Pendaftaran berhasil. Selamat datang!');
+            ->with('sukses', 'Pendaftaran berhasil. Selamat datang!');
     }
 
     /** Proses keluar */
@@ -74,6 +74,6 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('masuk')
-            ->with('status', 'Kamu sudah keluar. Sampai jumpa lagi!');
+            ->with('sukses', 'Kamu sudah keluar. Sampai jumpa lagi!');
     }
 }

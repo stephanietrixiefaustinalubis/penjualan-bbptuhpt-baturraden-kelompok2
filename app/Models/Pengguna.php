@@ -12,6 +12,7 @@ class Pengguna extends Authenticatable
     protected $table = 'pengguna';
     protected $primaryKey = 'id_pengguna';
     public $timestamps = false;
+    protected $rememberTokenName = '';
 
     protected $fillable = ['nama_lengkap', 'no_hp', 'email', 'kota_kabupaten', 'alamat', 'kata_sandi', 'peran', 'bagian', 'status_akun'];
 
