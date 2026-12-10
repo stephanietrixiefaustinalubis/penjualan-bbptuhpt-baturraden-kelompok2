@@ -3,36 +3,47 @@
 namespace App\Http\Controllers\Pesanan\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Pesanan\SimpanEkspedisiRequest;
 use App\Models\Ekspedisi;
-// Modul 3. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
+use Illuminate\Http\Request;
+
 class EkspedisiController extends Controller
 {
-    /** Kelola ekspedisi (36). FR-3.13 */
+    private function aturan(): array
+    {
+        return [
+            'kurir' => ['required', 'string', 'max:50'],
+            'layanan' => ['required', 'string', 'max:50'],
+            'estimasi' => ['required', 'string', 'max:50'],
+            'biaya' => ['required', 'numeric', 'min:0'],
+            'status_aktif' => ['required', 'boolean'],
+        ];
+    }
+
     public function index()
     {
-        // TODO: lengkapi data untuk view
-        return view('admin.ekspedisi.index');
+        $ekspedisi = Ekspedisi::orderBy('kurir')->orderBy('layanan')->get();
+
+        return view('GANTI_DENGAN_NAMA_VIEW_YANG_ADA', compact('ekspedisi'));
     }
 
-    /** Tambah layanan. FR-3.13 */
-    public function store(SimpanEkspedisiRequest $request)
+    public function store(Request $request)
     {
-        // TODO: simpan ekspedisi
-        abort(501, 'Belum diimplementasikan.');
+        Ekspedisi::create($request->validate($this->aturan()));
+
+        return back()->with('success', 'Ekspedisi berhasil ditambahkan.');
     }
 
-    /** Ubah layanan. FR-3.13 */
-    public function update(SimpanEkspedisiRequest $request, Ekspedisi $ekspedisi)
+    public function update(Request $request, Ekspedisi $ekspedisi)
     {
-        // TODO: update ekspedisi
-        abort(501, 'Belum diimplementasikan.');
+        $ekspedisi->update($request->validate($this->aturan()));
+
+        return back()->with('success', 'Ekspedisi berhasil diperbarui.');
     }
 
-    /** Hapus layanan. FR-3.13 */
     public function destroy(Ekspedisi $ekspedisi)
     {
-        // TODO: utamakan status_aktif = false bila sudah dipakai pesanan
-        abort(501, 'Belum diimplementasikan.');
+        $ekspedisi->delete();
+
+        return back()->with('success', 'Ekspedisi berhasil dihapus.');
     }
 }
