@@ -35,4 +35,14 @@ class KategoriController extends Controller
         // TODO: tolak bila masih dipakai produk
         abort(501, 'Belum diimplementasikan.');
     }
+
+    public function create()
+    {
+        return view('admin.kategori.create');
+    }
+
+    public function edit(Kategori $kategori)
+    {
+        return view('admin.kategori.edit', compact('kategori'));
+    }
 }
