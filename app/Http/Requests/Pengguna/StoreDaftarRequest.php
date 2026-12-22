@@ -26,7 +26,7 @@ class StoreDaftarRequest extends FormRequest
         return [
             'nama_lengkap'   => ['required', 'string', 'max:255'],
             'no_hp'          => ['required', 'regex:/^[0-9]{9,15}$/', 'unique:pengguna,no_hp'],
-            'email'          => ['nullable', 'email', 'max:255', 'unique:pengguna,email'],
+            'email'          => ['required', 'email', 'max:255', 'unique:pengguna,email'],
             'kota_kabupaten' => ['required', 'string', 'max:100'],
             'kata_sandi'     => ['required', 'string', 'min:8', 'regex:/[A-Za-z]/', 'regex:/[0-9]/', 'confirmed'],
             'setuju'         => ['accepted'],
@@ -40,6 +40,7 @@ class StoreDaftarRequest extends FormRequest
             'no_hp.required'          => 'No. HP wajib diisi.',
             'no_hp.regex'             => 'No. HP harus berupa angka (9-15 digit).',
             'no_hp.unique'            => 'No. HP sudah terdaftar.',
+            'email.required'          => 'Email wajib diisi.',
             'email.email'             => 'Format email tidak valid.',
             'email.unique'            => 'Email sudah terdaftar.',
             'kota_kabupaten.required' => 'Kota/kabupaten wajib diisi.',
