@@ -20,6 +20,8 @@
 
     @php $tabDaftar = $errors->hasBag('daftar'); @endphp
     @php $e = $errors->getBag('daftar'); @endphp
+    {{-- Penanda form: old('form') === 'ajukan' berarti isian lama berasal dari form Ajukan Akun. --}}
+    @php $dariAjukan = old('form') === 'ajukan'; @endphp
 
     <div>
         <button type="button" data-tab="masuk">Masuk</button>
@@ -31,7 +33,7 @@
         @csrf
         <div>
             <label for="email">Email</label>
-            <input type="text" id="email" name="email" value="{{ old('email') }}" autofocus>
+            <input type="text" id="email" name="email" value="{{ $dariAjukan ? '' : old('email') }}" autofocus>
             @error('email') <small>{{ $message }}</small> @enderror
         </div>
         <div>
@@ -47,6 +49,7 @@
     {{-- Form Ajukan Akun --}}
     <form id="form-daftar" method="POST" action="{{ route('admin.daftar') }}" @unless($tabDaftar) hidden @endunless>
         @csrf
+        <input type="hidden" name="form" value="ajukan">
         <div>
             <label for="d_nama">Nama lengkap</label>
             <input type="text" id="d_nama" name="nama_lengkap" value="{{ old('nama_lengkap') }}">
@@ -59,7 +62,7 @@
         </div>
         <div>
             <label for="d_email">Email dinas</label>
-            <input type="email" id="d_email" name="email" value="{{ old('email') }}">
+            <input type="email" id="d_email" name="email" value="{{ $dariAjukan ? old('email') : '' }}">
             @if($e->has('email')) <small>{{ $e->first('email') }}</small> @endif
         </div>
         <div>
