@@ -68,8 +68,8 @@
             </div>
 
             <div class="kolom">
-                <label for="email_daftar">Email (opsional)</label>
-                <input type="email" id="email_daftar" name="email" value="{{ old('email') }}">
+                <label for="email_daftar">Email</label>
+                <input type="email" id="email_daftar" name="email" value="{{ old('email') }}" required>
                 @if($e->has('email')) <small>{{ $e->first('email') }}</small> @endif
             </div>
 
