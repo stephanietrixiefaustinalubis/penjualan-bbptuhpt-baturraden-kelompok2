@@ -36,7 +36,8 @@ Route::middleware('auth')->group(function () {
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/masuk', [AuthAdminController::class, 'form'])->name('masuk');      // 20-admin-login
-    Route::post('/masuk', [AuthAdminController::class, 'masuk']);
+    Route::post('/masuk', [AuthAdminController::class, 'masuk'])->name('masuk.proses');
+    Route::post('/daftar', [AuthAdminController::class, 'daftar'])->name('daftar');
 
     Route::middleware(['auth', PastikanPeran::class.':admin,petugas'])->group(function () {
         Route::post('/keluar', [AuthAdminController::class, 'keluar'])->name('keluar');
