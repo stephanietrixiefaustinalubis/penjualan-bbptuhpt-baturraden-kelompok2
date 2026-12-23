@@ -22,6 +22,8 @@ Route::prefix('admin')->name('admin.')
         Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
         Route::put('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
         Route::delete('/kategori/{kategori}', [KategoriController::class, 'destroy'])->name('kategori.destroy');
+        Route::get('/kategori/create', [KategoriController::class, 'create'])->name('kategori.create');
+        Route::get('/kategori/{kategori}/edit', [KategoriController::class, 'edit'])->name('kategori.edit');
 
         Route::get('/harga', [VarianHargaController::class, 'index'])->name('harga.index');     // 30
         Route::post('/harga', [VarianHargaController::class, 'store'])->name('harga.store');

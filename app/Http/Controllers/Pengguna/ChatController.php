@@ -4,20 +4,69 @@ namespace App\Http\Controllers\Pengguna;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pengguna\KirimPesanRequest;
-// Modul 1. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
+use App\Models\Percakapan;
+use App\Models\PesanChat;
+use Illuminate\Support\Facades\DB;
+
 class ChatController extends Controller
 {
-    /** Chat ke admin (09-chat-admin). Hanya pelanggan login. FR-1.5 */
     public function index()
     {
-        // TODO: lengkapi data untuk view
-        return view('chat.index');
+        $percakapan = $this->percakapanSaya();
+
+        // Balasan admin ditandai sudah dibaca saat halaman dibuka.
+        PesanChat::where('id_percakapan', $percakapan->id_percakapan)
+            ->where('dibaca', false)
+            ->where('id_pengirim', '!=', auth()->id())
+            ->update(['dibaca' => true]);
+
+        $pesan = PesanChat::where('id_percakapan', $percakapan->id_percakapan)
+            ->orderBy('id_pesan')
+            ->get();
+
+        // Percakapan yang terkait pesanan tertentu (kolom id_pesanan boleh kosong).
+        $pesananTerkait = $percakapan->id_pesanan
+            ? DB::table('pesanan')->where('id_pesanan', $percakapan->id_pesanan)->first(['no_pesanan', 'total'])
+            : null;
+
+        return view('chat.index', compact('percakapan', 'pesan', 'pesananTerkait'));
     }
 
-    /** Kirim pesan. FR-1.5 */
     public function store(KirimPesanRequest $request)
     {
-        // TODO: cari atau buat percakapan milik pengguna, simpan pesan_chat
-        abort(501, 'Belum diimplementasikan.');
+        $percakapan = $this->percakapanSaya();
+
+        // forceCreate: isinya kita yang menentukan (bukan input mentah), jadi tidak
+        // bergantung pada $fillable di model PesanChat.
+        PesanChat::forceCreate([
+            'id_percakapan' => $percakapan->id_percakapan,
+            'id_pengirim' => $request->user()->getKey(),
+            'isi' => $request->validated()['isi'],
+            'waktu' => now(),
+            'dibaca' => false,
+        ]);
+
+        $percakapan->forceFill(['terakhir_diperbarui' => now()])->save();
+
+        return redirect()->route('chat.index');
+    }
+
+    /** Satu pelanggan punya satu percakapan umum (id_pesanan kosong), dibuat saat pertama dibuka. */
+    private function percakapanSaya(): Percakapan
+    {
+        $percakapan = Percakapan::where('id_pengguna', auth()->id())
+            ->whereNull('id_pesanan')
+            ->first();
+
+        if (! $percakapan) {
+            $percakapan = (new Percakapan)->forceFill([
+                'id_pengguna' => auth()->id(),
+                'id_pesanan' => null,
+                'terakhir_diperbarui' => now(),
+            ]);
+            $percakapan->save();
+        }
+
+        return $percakapan;
     }
 }
