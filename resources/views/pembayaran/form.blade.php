@@ -1,16 +1,30 @@
 @extends('layouts.app')
-@section('judul', 'Pembayaran Transfer')
+@section('judul', 'Pembayaran')
+@section('subjudul', 'Pesanan '.$item->no_pesanan.' sudah disetujui admin.')
 @section('isi')
-
-    <h1>Pembayaran Transfer</h1>
-    <p class="sub">Wireframe: 07-pembayaran &middot; FR-3.5</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Nomor rekening, nominal, form unggah bukti.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
-    </div>
-
-    {-- TODO: isi halaman di sini --}
-
+@php($rp = fn ($n) => 'Rp '.number_format((float) $n, 0, ',', '.'))
+<div class="row">
+    <form method="POST" action="{{ route('pembayaran.store', $item) }}" enctype="multipart/form-data" class="col-main card form">
+        @csrf
+        @if ($ditolak)<div class="note bad">Bukti sebelumnya ditolak: {{ $ditolak->keterangan }}</div>@endif
+        @if ($item->batas_bayar)<div class="note">Bayar sebelum {{ $item->batas_bayar->format('d M Y, H.i') }}.</div>@endif
+        <label class="opt"><input type="radio" name="metode" value="transfer" checked>
+            <span><b>Transfer bank</b><br>Bank BCA 123 456 7890 a.n. BBPTUHPT Baturraden</span></label>
+        <label class="opt"><input type="radio" name="metode" value="cod">
+            <span><b>COD</b><br>Tunai saat pesanan diambil atau diterima.</span></label>
+        <div class="fld">
+            <label for="file_bukti">Bukti transfer (JPG, PNG, atau PDF, maksimal 2 MB). Tidak perlu untuk COD.</label>
+            <input class="input" type="file" id="file_bukti" name="file_bukti" accept=".jpg,.jpeg,.png,.pdf">
+        </div>
+        <button class="btn btn-p" type="submit">Kirim Pembayaran</button>
+    </form>
+    <aside class="card col-side">
+        <h3>Rincian</h3>
+        @foreach ($item->itemPesanan as $i)
+            <div class="sum"><span>{{ $i->produk->nama_produk }} ×{{ $i->jumlah }}</span><b>{{ $rp($i->subtotal) }}</b></div>
+        @endforeach
+        <div class="sum"><span>Ongkos kirim</span><b>{{ $rp($item->ongkos_kirim) }}</b></div>
+        <div class="sum total"><span>Total bayar</span><b>{{ $rp($item->total) }}</b></div>
+    </aside>
+</div>
 @endsection

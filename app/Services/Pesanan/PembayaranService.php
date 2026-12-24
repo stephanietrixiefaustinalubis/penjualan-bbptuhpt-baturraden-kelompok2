@@ -2,25 +2,55 @@
 
 namespace App\Services\Pesanan;
 
-/**
- * Milik Modul 3 (Pesanan). Dipakai juga oleh Modul 4 (Permohonan) untuk pembayaran kontrak.
- * Metode pembayaran hanya transfer atau cod untuk semua produk.
- * TODO (Anggota 3): isi sesuai docs/PRD.md dan docs/user-flow.md.
- */
+use App\Models\Pembayaran;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use RuntimeException;
+
 class PembayaranService
 {
-    public function buatPembayaran(array $data): void
+    public function buatPembayaran(array $data): Pembayaran
     {
-        // TODO: simpan ke tabel pembayaran (jenis: pesanan | permohonan), buat kode_transaksi unik
+        return Pembayaran::create($data + [
+            'kode_transaksi' => 'TRX-'.now()->format('ymd').'-'.Str::upper(Str::random(5)),
+            'status' => 'menunggu',
+            'waktu_bayar' => now(),
+        ]);
     }
 
-    public function konfirmasi(int $idPembayaran, int $idPetugas): void
+    public function konfirmasi(int $idPembayaran, int $idPetugas): Pembayaran
     {
-        // TODO: ubah status menjadi lunas, lalu perbarui status pesanan menjadi Dibayar
+        return DB::transaction(function () use ($idPembayaran, $idPetugas) {
+            $bayar = $this->yangMasihMenunggu($idPembayaran);
+            $bayar->update(['status' => 'lunas', 'id_petugas' => $idPetugas]);
+
+            // Pesanan yang menunggu uang transfer naik ke Dibayar. COD tidak mengubah status.
+            if ($bayar->jenis === 'pesanan' && $bayar->pesanan->status === 'Disetujui' && $bayar->metode === 'transfer') {
+                $bayar->pesanan->update(['status' => 'Dibayar']);
+            }
+
+            return $bayar;
+        });
     }
 
-    public function tolak(int $idPembayaran, int $idPetugas, string $alasan): void
+    public function tolak(int $idPembayaran, int $idPetugas, string $alasan): Pembayaran
     {
-        // TODO
+        return DB::transaction(function () use ($idPembayaran, $idPetugas, $alasan) {
+            $bayar = $this->yangMasihMenunggu($idPembayaran);
+            $bayar->update(['status' => 'ditolak', 'id_petugas' => $idPetugas, 'keterangan' => $alasan]);
+
+            return $bayar;
+        });
+    }
+
+    private function yangMasihMenunggu(int $id): Pembayaran
+    {
+        $bayar = Pembayaran::whereKey($id)->lockForUpdate()->firstOrFail();
+
+        if ($bayar->status !== 'menunggu') {
+            throw new RuntimeException('Pembayaran ini sudah diproses.');
+        }
+
+        return $bayar;
     }
 }
