@@ -10,6 +10,7 @@ use App\Http\Controllers\Pesanan\PesananController;
 use App\Http\Middleware\PastikanPeran;
 use Illuminate\Support\Facades\Route;
 
+
 // Modul 3 - Pesanan (Anggota 3)
 
 Route::middleware('auth')->group(function () {
@@ -47,3 +48,4 @@ Route::prefix('admin')->name('admin.')
         Route::put('/ekspedisi/{ekspedisi}', [EkspedisiController::class, 'update'])->name('ekspedisi.update');
         Route::delete('/ekspedisi/{ekspedisi}', [EkspedisiController::class, 'destroy'])->name('ekspedisi.destroy');
     });
+

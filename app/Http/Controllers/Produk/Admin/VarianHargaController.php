@@ -4,35 +4,39 @@ namespace App\Http\Controllers\Produk\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Produk\SimpanVarianHargaRequest;
+use App\Models\Produk;
 use App\Models\VarianHarga;
-// Modul 2. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
+
+// Modul 2. Daftar harga per varian (wireframe 30, FR-2.7).
 class VarianHargaController extends Controller
 {
-    /** Kelola varian harga (30). FR-2.7 */
     public function index()
     {
-        // TODO: lengkapi data untuk view
-        return view('admin.harga.index');
+        $produk = Produk::with(['kategori', 'varianHarga' => fn ($q) => $q->orderBy('id_varian')])
+            ->orderBy('nama_produk')
+            ->get();
+
+        return view('admin.harga.index', compact('produk'));
     }
 
-    /** Tambah varian. FR-2.7 */
     public function store(SimpanVarianHargaRequest $request)
     {
-        // TODO: simpan varian_harga
-        abort(501, 'Belum diimplementasikan.');
+        VarianHarga::create($request->validated());
+
+        return back()->with('sukses', 'Varian harga ditambahkan.');
     }
 
-    /** Ubah varian. FR-2.7 */
     public function update(SimpanVarianHargaRequest $request, VarianHarga $harga)
     {
-        // TODO: update varian_harga
-        abort(501, 'Belum diimplementasikan.');
+        $harga->update($request->validated());
+
+        return back()->with('sukses', 'Varian harga diperbarui.');
     }
 
-    /** Hapus varian. FR-2.7 */
     public function destroy(VarianHarga $harga)
     {
-        // TODO: hapus varian_harga
-        abort(501, 'Belum diimplementasikan.');
+        $harga->delete();
+
+        return back()->with('sukses', 'Varian harga dihapus.');
     }
 }

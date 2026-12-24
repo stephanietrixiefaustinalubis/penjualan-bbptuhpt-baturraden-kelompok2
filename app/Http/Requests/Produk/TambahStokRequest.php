@@ -19,6 +19,7 @@ class TambahStokRequest extends FormRequest
             'id_produk' => ['required', 'exists:produk,id_produk'],
             'jumlah' => ['required', 'integer', 'min:1'],
             'keterangan' => ['nullable', 'string', 'max:255'],
+            'aksi' => ['nullable', 'in:tambah,kurang'],
         ];
     }
 }
