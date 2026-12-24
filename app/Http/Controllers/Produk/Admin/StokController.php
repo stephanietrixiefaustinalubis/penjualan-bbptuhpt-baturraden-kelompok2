@@ -4,21 +4,39 @@ namespace App\Http\Controllers\Produk\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Produk\TambahStokRequest;
+use App\Models\Produk;
+use App\Models\RiwayatStok;
 use App\Services\Produk\StokService;
-// Modul 2. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
+use RuntimeException;
+
+// Modul 2. Stok dan riwayatnya (wireframe 29, FR-2.8 dan FR-2.9).
 class StokController extends Controller
 {
-    /** Stok dan riwayatnya (29). FR-2.8 */
     public function index()
     {
-        // TODO: lengkapi data untuk view
-        return view('admin.stok.index');
+        return view('admin.stok.index', [
+            'produk' => Produk::orderBy('nama_produk')->get(),
+            'riwayat' => RiwayatStok::with('produk')->orderByDesc('id_riwayat')->limit(30)->get(),
+        ]);
     }
 
-    /** Tambah stok masuk. FR-2.8, FR-2.9 */
     public function store(TambahStokRequest $request, StokService $stok)
     {
-        // TODO: panggil $stok->tambahStok(...). Jangan update kolom stok langsung
-        abort(501, 'Belum diimplementasikan.');
+        $data = $request->validated();
+        $id = (int) $data['id_produk'];
+        $jumlah = (int) $data['jumlah'];
+        $keterangan = $data['keterangan'] ?? null;
+
+        try {
+            if (($data['aksi'] ?? 'tambah') === 'kurang') {
+                $stok->potongStok($id, $jumlah, $keterangan, auth()->id());
+            } else {
+                $stok->tambahStok($id, $jumlah, $keterangan, auth()->id());
+            }
+        } catch (RuntimeException $e) {
+            return back()->with('galat', $e->getMessage());
+        }
+
+        return back()->with('sukses', 'Stok diperbarui dan tercatat di riwayat.');
     }
 }
