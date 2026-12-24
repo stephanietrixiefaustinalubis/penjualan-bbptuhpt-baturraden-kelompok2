@@ -1,16 +1,10 @@
 @extends('layouts.app')
-@section('judul', 'Waktu Pembayaran Habis')
+@section('judul', 'Waktu Habis')
+@section('subjudul', 'Pesanan '.$item->no_pesanan)
 @section('isi')
-
-    <h1>Waktu Pembayaran Habis</h1>
-    <p class="sub">Wireframe: 07-pembayaran-waktu-habis &middot; FR-3.6</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Pesanan dibatalkan otomatis, stok sudah dikembalikan.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
-    </div>
-
-    {-- TODO: isi halaman di sini --}
-
+<div class="card" style="text-align:center;padding:32px">
+    <p>Batas pembayaran sudah lewat. Hubungi admin untuk konfirmasi ulang.</p>
+    <a class="btn btn-p" href="{{ route('chat.index') }}">Chat Admin</a>
+    <a class="btn btn-o" href="{{ route('pesanan.show', $item) }}">Lihat Status</a>
+</div>
 @endsection

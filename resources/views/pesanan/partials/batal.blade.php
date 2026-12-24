@@ -1,7 +1,4 @@
-{{-- Wireframe: 08-status-batal-konfirmasi | FR-3.8 --}}
-{{-- TODO: form konfirmasi pembatalan. --}}
-<form action="{{ route('pesanan.batal', $item) }}" method="POST"
-      onsubmit="return confirm('Batalkan pesanan ini? Stok akan dikembalikan.')">
+<form method="POST" action="{{ route('pesanan.batal', $item) }}" onsubmit="return confirm('Batalkan pesanan ini? Stok akan dikembalikan.')">
     @csrf
-    <button type="submit" class="tombol">Batalkan Pesanan</button>
+    <button type="submit" class="btn btn-del">Batalkan Pesanan</button>
 </form>

@@ -1,16 +1,19 @@
 @extends('layouts.app')
 @section('judul', 'Riwayat Pesanan')
+@section('subjudul', 'Semua pesanan produk olahanmu.')
 @section('isi')
-
-    <h1>Riwayat Pesanan</h1>
-    <p class="sub">Wireframe: 15-riwayat-pesanan &middot; FR-3.9</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Tabel pesanan + lencana status + pagination.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
+@forelse ($items as $p)
+    <div class="card item">
+        <div class="info">
+            <b class="nm">{{ $p->no_pesanan }}</b>
+            <span class="sub">{{ $p->itemPesanan->map(fn ($i) => $i->produk->nama_produk.' ×'.$i->jumlah)->implode(', ') }}</span>
+            <span class="price">Rp {{ number_format((float) $p->total, 0, ',', '.') }}</span>
+        </div>
+        <span class="badge">{{ $p->status }}</span>
+        <a class="btn btn-o btn-s" href="{{ route('pesanan.show', $p) }}">Detail</a>
     </div>
-
-    {-- TODO: isi halaman di sini --}
-
+@empty
+    <div class="card" style="padding:24px"><p>Belum ada pesanan.</p></div>
+@endforelse
+{{ $items->links() }}
 @endsection
