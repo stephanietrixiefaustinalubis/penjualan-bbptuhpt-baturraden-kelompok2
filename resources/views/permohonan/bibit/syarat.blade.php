@@ -1,16 +1,25 @@
 @extends('layouts.app')
-@section('judul', 'Permohonan Bibit - Syarat')
+@section('judul', 'Permohonan Bibit')
 @section('isi')
+    @include('permohonan.partials.gaya')
+    @include('permohonan.partials.hero', ['judul' => 'Permohonan Bibit Ternak', 'teks' => 'Baca syarat dan setujui sebelum mengisi data.'])
+    @include('permohonan.partials.langkah', ['aktif' => 1])
 
-    <h1>Permohonan Bibit - Syarat</h1>
-    <p class="sub">Wireframe: 12-permohonan-1-syarat &middot; FR-4.1</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Langkah 1 dari 4. Syarat khusus bibit.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
+    <div class="pm-grid">
+    <form method="POST" action="{{ route('permohonan.bibit.syarat.simpan') }}" class="kartu">
+        @csrf
+        <h3>Syarat dan Ketentuan</h3>
+        <ol>
+            <li>Surat permohonan / rekomendasi Dinas</li>
+            <li>Foto KTP, nomor HP, dan alamat lengkap</li>
+            <li>Foto kandang dan lahan pakan (HPT), maksimal 5 foto</li>
+            <li>Surat keterangan perkumpulan / asosiasi peternak (bila ada)</li>
+            <li>Jenis dan jumlah bibit yang diminta</li>
+        </ol>
+        <p><label><input type="checkbox" name="setuju" value="1" required> Saya menyetujui syarat permohonan bibit.</label></p>
+        <button class="tombol pm-penuh" type="submit">Lanjut: Data Diri</button>
+    </form>
+    @include('permohonan.partials.ringkasan')
     </div>
-
-    {-- TODO: isi halaman di sini --}
-
+    @include('permohonan.partials.kaki')
 @endsection
