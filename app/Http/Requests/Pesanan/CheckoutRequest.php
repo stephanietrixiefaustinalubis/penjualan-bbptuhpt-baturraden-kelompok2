@@ -20,7 +20,6 @@ class CheckoutRequest extends FormRequest
             'no_hp' => ['required', 'string', 'max:20'],
             'metode_pengiriman' => ['required', 'in:ekspedisi,ambil_sendiri'],
             'alamat_kirim' => ['required_if:metode_pengiriman,ekspedisi', 'nullable', 'string'],
-            'id_ekspedisi' => ['required_if:metode_pengiriman,ekspedisi', 'nullable', 'exists:ekspedisi,id_ekspedisi'],
             'catatan' => ['nullable', 'string', 'max:500'],
         ];
     }
