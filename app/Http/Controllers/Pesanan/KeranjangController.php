@@ -5,35 +5,82 @@ namespace App\Http\Controllers\Pesanan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pesanan\TambahKeranjangRequest;
 use App\Models\ItemKeranjang;
+use App\Models\Keranjang;
+use App\Models\Produk;
+use App\Services\Pesanan\HargaProduk;
 use Illuminate\Http\Request;
-// Modul 3. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
+
+// Modul 3. Keranjang (wireframe 04, FR-3.1).
 class KeranjangController extends Controller
 {
-    /** Keranjang dan keadaan kosong (04). FR-3.1 */
-    public function index()
+    public function index(HargaProduk $harga)
     {
-        // TODO: lengkapi data untuk view
-        return view('keranjang.index');
+        $items = $this->keranjang()->itemKeranjang()->with('produk.varianHarga', 'produk.fotoProduk')->get()
+            ->each(fn ($i) => $i->harga = $harga->untuk($i->produk, $i->ukuran, $i->rasa) ?? 0);
+        $subtotal = $items->sum(fn ($i) => $i->harga * $i->jumlah);
+
+        return view('keranjang.index', compact('items', 'subtotal'));
     }
 
-    /** Tambah item. FR-3.1 */
-    public function store(TambahKeranjangRequest $request)
+    public function store(TambahKeranjangRequest $request, HargaProduk $harga)
     {
-        // TODO: hanya produk dengan cara_jual = pesan yang boleh masuk keranjang
-        abort(501, 'Belum diimplementasikan.');
+        $data = $request->validated();
+        $produk = Produk::with('varianHarga')->findOrFail($data['id_produk']);
+        $ukuran = $data['ukuran'] ?? null;
+        $rasa = $data['rasa'] ?? null;
+
+        if ($produk->cara_jual !== 'pesan' || ! $produk->status_aktif) {
+            return back()->with('galat', 'Produk ini tidak bisa dipesan lewat keranjang.');
+        }
+        if ($harga->untuk($produk, $ukuran, $rasa) === null) {
+            return back()->with('galat', 'Varian yang dipilih tidak tersedia.');
+        }
+
+        // Varian yang sama digabung jumlahnya, bukan dibuat baris baru.
+        $item = $this->keranjang()->itemKeranjang()->firstOrNew([
+            'id_produk' => $produk->id_produk, 'ukuran' => $ukuran, 'rasa' => $rasa,
+        ]);
+        $jumlah = (int) $item->jumlah + (int) $data['jumlah'];
+
+        if ($jumlah > $produk->stok) {
+            return back()->with('galat', "Stok {$produk->nama_produk} tinggal {$produk->stok}.");
+        }
+
+        $item->jumlah = $jumlah;
+        $item->save();
+
+        return redirect()->route('keranjang.index')->with('sukses', 'Masuk ke keranjang.');
     }
 
-    /** Ubah jumlah. FR-3.1 */
     public function update(Request $request, ItemKeranjang $item)
     {
-        // TODO: validasi jumlah minimal 1
-        abort(501, 'Belum diimplementasikan.');
+        $this->pastikanMilikSendiri($item);
+        $data = $request->validate(['jumlah' => ['required', 'integer', 'min:1']]);
+
+        if ($data['jumlah'] > $item->produk->stok) {
+            return back()->with('galat', "Stok {$item->produk->nama_produk} tinggal {$item->produk->stok}.");
+        }
+
+        $item->update($data);
+
+        return back()->with('sukses', 'Jumlah diperbarui.');
     }
 
-    /** Hapus item. FR-3.1 */
     public function destroy(ItemKeranjang $item)
     {
-        // TODO: pastikan item milik keranjang pengguna yang login
-        abort(501, 'Belum diimplementasikan.');
+        $this->pastikanMilikSendiri($item);
+        $item->delete();
+
+        return back()->with('sukses', 'Item dihapus.');
+    }
+
+    private function keranjang(): Keranjang
+    {
+        return Keranjang::firstOrCreate(['id_pengguna' => auth()->id()]);
+    }
+
+    private function pastikanMilikSendiri(ItemKeranjang $item): void
+    {
+        abort_unless($item->keranjang->id_pengguna === auth()->id(), 403);
     }
 }
