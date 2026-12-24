@@ -1,16 +1,42 @@
 @extends('layouts.app')
 @section('judul', 'Checkout')
+@section('subjudul', 'Isi data pembeli dan pilih cara menerima pesanan.')
 @section('isi')
+@php($rp = fn ($n) => 'Rp '.number_format((float) $n, 0, ',', '.'))
 
-    <h1>Checkout</h1>
-    <p class="sub">Wireframe: 05-checkout, 05-checkout-error &middot; FR-3.2, FR-3.3</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Form penerima, metode pengiriman, pilihan ekspedisi, ringkasan biaya. Tampilkan galat stok di sini.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
+<form method="POST" action="{{ route('checkout.store') }}" class="row">
+    @csrf
+    <div class="col-main" style="display:flex;flex-direction:column;gap:20px">
+        <div class="card form">
+            <h3>Data Pembeli</h3>
+            <div class="f2">
+                <div class="fld"><label for="nama_penerima">Nama</label>
+                    <input class="input" id="nama_penerima" name="nama_penerima" value="{{ old('nama_penerima', $pengguna->nama_lengkap) }}" required></div>
+                <div class="fld"><label for="no_hp">No. HP</label>
+                    <input class="input" id="no_hp" name="no_hp" value="{{ old('no_hp', $pengguna->no_hp) }}" required></div>
+            </div>
+            <div class="fld"><label for="alamat_kirim">Alamat lengkap (wajib bila diantar)</label>
+                <textarea class="input" id="alamat_kirim" name="alamat_kirim" rows="3">{{ old('alamat_kirim', $pengguna->alamat) }}</textarea></div>
+            <div class="fld"><label for="catatan">Catatan untuk penjual (opsional)</label>
+                <input class="input" id="catatan" name="catatan" value="{{ old('catatan') }}"></div>
+        </div>
+        <div class="card opts" style="padding:24px;flex-direction:column">
+            <h3>Pengiriman</h3>
+            <label class="opt"><input type="radio" name="metode_pengiriman" value="ekspedisi" @checked(old('metode_pengiriman', 'ekspedisi') === 'ekspedisi')>
+                <span><b>Antar</b><br>Dikirim ke alamatmu, ongkir dikonfirmasi admin.</span></label>
+            <label class="opt"><input type="radio" name="metode_pengiriman" value="ambil_sendiri" @checked(old('metode_pengiriman') === 'ambil_sendiri')>
+                <span><b>Ambil</b><br>Ambil sendiri di lokasi BBPTUHPT.</span></label>
+        </div>
     </div>
-
-    {-- TODO: isi halaman di sini --}
-
+    <aside class="card col-side">
+        <h3>Ringkasan Pesanan</h3>
+        @foreach ($items as $i)
+            <div class="sum"><span>{{ $i->produk->nama_produk }} ×{{ $i->jumlah }}</span><b>{{ $rp($i->harga * $i->jumlah) }}</b></div>
+        @endforeach
+        <div class="sum"><span>Ongkos kirim</span><b>Dikonfirmasi admin</b></div>
+        <div class="sum total"><span>Subtotal</span><b>{{ $rp($subtotal) }}</b></div>
+        <button class="btn btn-p" type="submit">Buat Pesanan</button>
+        <p class="sub">Pesanan menunggu konfirmasi admin sebelum bisa dibayar.</p>
+    </aside>
+</form>
 @endsection
