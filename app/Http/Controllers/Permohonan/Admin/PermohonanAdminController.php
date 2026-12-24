@@ -2,53 +2,141 @@
 
 namespace App\Http\Controllers\Permohonan\Admin;
 
+use App\Enums\StatusPermohonan;
+use App\Enums\TahapPermohonan;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Permohonan\KontrakRequest;
 use App\Http\Requests\Permohonan\KoordinasiRequest;
+use App\Http\Requests\Permohonan\SerahTerimaRequest;
 use App\Http\Requests\Permohonan\SuratBalasanRequest;
+use App\Models\BerkasPermohonan;
 use App\Models\Permohonan;
+use App\Services\Permohonan\AksiDitolak;
+use App\Services\Permohonan\PermohonanService;
+use Closure;
 use Illuminate\Http\Request;
-// Modul 4. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+
 class PermohonanAdminController extends Controller
 {
-    /** Daftar permohonan (24). FR-4.6 */
-    public function index()
+    public function __construct(private PermohonanService $service) {}
+
+    public function index(Request $request)
     {
-        // TODO: lengkapi data untuk view
-        return view('admin.permohonan.index');
+        $jenis = $request->string('jenis')->toString();
+        $tahap = $request->string('tahap')->toString();
+        $cari = $request->string('cari')->toString();
+
+        return view('admin.permohonan.index', [
+            'items' => Permohonan::with('pengguna', 'produk')
+                ->when($jenis, fn ($q) => $q->jenis($jenis))
+                ->when($tahap, fn ($q) => $q->where('tahap', $tahap))
+                ->cari($cari)
+                ->orderByDesc('id_permohonan')
+                ->paginate(10)
+                ->withQueryString(),
+            'jenis' => $jenis,
+            'tahap' => $tahap,
+            'cari' => $cari,
+        ]);
     }
 
-    /** Detail permohonan (25). FR-4.6 */
     public function show(Permohonan $permohonan)
     {
-        // TODO: lengkapi data untuk view
-        return view('admin.permohonan.show', ['item' => $permohonan]);
+        $permohonan->load('pengguna', 'produk', 'berkasPermohonan', 'koordinasiTerakhir', 'pembayaranTerakhir');
+
+        return view('admin.permohonan.show', [
+            'item' => $permohonan,
+            'sudahBayar' => $this->sudahBayar($permohonan),
+        ]);
     }
 
-    /** Terbitkan surat balasan. FR-4.6 */
+    public function berkas(BerkasPermohonan $berkas)
+    {
+        abort_unless(Storage::disk('local')->exists($berkas->nama_file), 404);
+
+        return Storage::disk('local')->download($berkas->nama_file);
+    }
+
     public function suratBalasan(SuratBalasanRequest $request, Permohonan $permohonan)
     {
-        // TODO: simpan surat_balasan, tahap menjadi surat_balasan
-        abort(501, 'Belum diimplementasikan.');
+        Gate::authorize('putuskan', $permohonan);
+
+        return $this->proses($permohonan, TahapPermohonan::Pengajuan, function (Permohonan $p) use ($request) {
+            $data = $request->validated();
+
+            $p->suratBalasan()->create([
+                'id_petugas' => auth()->id(),
+                'keputusan' => $data['keputusan'],
+                'alasan' => $data['alasan'] ?? null,
+                'tanggal_terbit' => $data['tanggal_terbit'],
+                'nama_file' => $request->file('berkas_surat')?->store('surat', 'local'),
+            ]);
+
+            $this->service->ubah($p, TahapPermohonan::SuratBalasan, $data['keputusan'] === 'disetujui'
+                ? StatusPermohonan::Disetujui
+                : StatusPermohonan::Ditolak);
+        }, 'Surat balasan diterbitkan.');
     }
 
-    /** Catat koordinasi petugas. FR-4.7 */
     public function koordinasi(KoordinasiRequest $request, Permohonan $permohonan)
     {
-        // TODO: simpan koordinasi_petugas
-        abort(501, 'Belum diimplementasikan.');
+        $data = $request->validated();
+        $cukup = $data['stok_tersedia'] >= $permohonan->jumlah;
+
+        return $this->proses($permohonan, TahapPermohonan::SuratBalasan, function (Permohonan $p) use ($data, $cukup) {
+            // ERD: maksimal satu baris koordinasi per permohonan.
+            $p->koordinasiPetugas()->updateOrCreate([], $data + ['id_petugas' => auth()->id()]);
+
+            if ($cukup) {
+                $this->service->ubah($p, TahapPermohonan::Koordinasi);
+            }
+        }, $cukup ? 'Koordinasi tercatat.' : 'Catatan tersimpan. Stok belum cukup, tahap belum naik.');
     }
 
-    /** Unggah kontrak. FR-4.8 */
-    public function kontrak(Request $request, Permohonan $permohonan)
+    public function kontrak(KontrakRequest $request, Permohonan $permohonan)
     {
-        // TODO: simpan kontrak di disk local
-        abort(501, 'Belum diimplementasikan.');
+        Gate::authorize('putuskan', $permohonan);
+
+        return $this->proses($permohonan, TahapPermohonan::Koordinasi, function (Permohonan $p) use ($request) {
+            $p->kontrak()->create([
+                'nilai_kontrak' => $request->validated('nilai_kontrak'),
+                'nama_file' => $request->file('berkas')->store('kontrak', 'local'),
+            ]);
+            $this->service->ubah($p, TahapPermohonan::Kontrak);
+        }, 'Kontrak diunggah.');
     }
 
-    /** Jadwalkan serah terima. FR-4.10 */
-    public function serahTerima(Request $request, Permohonan $permohonan)
+    public function serahTerima(SerahTerimaRequest $request, Permohonan $permohonan)
     {
-        // TODO: simpan serah_terima
-        abort(501, 'Belum diimplementasikan.');
+        return $this->proses($permohonan, TahapPermohonan::Pembayaran, function (Permohonan $p) use ($request) {
+            if (! $this->sudahBayar($p)) {
+                throw new AksiDitolak('Pembayaran belum beres. Verifikasi dulu di menu Transaksi.');
+            }
+
+            $p->serahTerima()->create($request->validated());
+            $this->service->ubah($p, TahapPermohonan::SerahTerima);
+        }, 'Serah terima dijadwalkan.');
+    }
+
+    /** Transfer harus lunas. COD boleh masih menunggu karena dibayar di tempat. */
+    private function sudahBayar(Permohonan $p): bool
+    {
+        return $p->pembayaran()
+            ->where(fn ($q) => $q->where('status', 'lunas')
+                ->orWhere(fn ($w) => $w->where('metode', 'cod')->where('status', 'menunggu')))
+            ->exists();
+    }
+
+    private function proses(Permohonan $permohonan, TahapPermohonan $dari, Closure $aksi, string $sukses)
+    {
+        try {
+            $this->service->padaTahap($permohonan, $dari, $aksi);
+        } catch (AksiDitolak $e) {
+            return back()->with('galat', $e->getMessage());
+        }
+
+        return back()->with('sukses', $sukses);
     }
 }
