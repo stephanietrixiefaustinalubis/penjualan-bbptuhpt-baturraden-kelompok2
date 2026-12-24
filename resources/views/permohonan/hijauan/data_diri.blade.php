@@ -1,16 +1,47 @@
 @extends('layouts.app')
-@section('judul', 'Permohonan Hijauan - Data Diri')
+@section('judul', 'Permohonan Hijauan Pakan')
 @section('isi')
+    @include('permohonan.partials.gaya')
+    @include('permohonan.partials.hero', ['judul' => 'Permohonan Hijauan Pakan', 'teks' => 'Isi data pemohon dan jumlah yang diminta.'])
+    @include('permohonan.partials.langkah', ['aktif' => 2])
 
-    <h1>Permohonan Hijauan - Data Diri</h1>
-    <p class="sub">Wireframe: 12h-permohonan-2-data-diri &middot; FR-4.2</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Langkah 2. Jumlah dalam kg.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
+    <div class="pm-grid">
+    <form method="POST" action="{{ route('permohonan.hijauan.data-diri.simpan') }}" class="kartu">
+        @csrf
+        <h3>Data Pemohon</h3>
+        <div class="pm-dua">
+        <div class="kolom">
+            <label>Nama lengkap</label>
+            <input value="{{ $pengguna->nama_lengkap }}" readonly>
+        </div>
+        <div class="kolom">
+            <label for="no_hp">Nomor HP</label>
+            <input id="no_hp" name="no_hp" value="{{ old('no_hp', $pengguna->no_hp) }}" required>
+        </div>
+        </div>
+        <div class="kolom">
+            <label for="alamat">Alamat lengkap</label>
+            <textarea id="alamat" name="alamat" rows="3" required>{{ old('alamat', $pengguna->alamat) }}</textarea>
+        </div>
+        <div class="kolom">
+            <label for="id_produk">Jenis hijauan</label>
+            <select id="id_produk" name="id_produk" required>
+                @foreach ($produk as $p)
+                    <option value="{{ $p->id_produk }}" @selected(old('id_produk', $isian['id_produk'] ?? null) == $p->id_produk)>{{ $p->nama_produk }} ({{ $p->satuan }})</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="kolom">
+            <label for="jumlah">Jumlah (kg atau polibag, sesuai jenis)</label>
+            <input id="jumlah" type="number" name="jumlah" min="1" value="{{ old('jumlah', $isian['jumlah'] ?? 1) }}" required>
+        </div>
+        <div class="kolom">
+            <label for="catatan">Catatan (opsional)</label>
+            <input id="catatan" name="catatan" value="{{ old('catatan', $isian['catatan'] ?? '') }}">
+        </div>
+        <button class="tombol pm-penuh" type="submit">Lanjut: Kelengkapan</button>
+    </form>
+    @include('permohonan.partials.ringkasan')
     </div>
-
-    {-- TODO: isi halaman di sini --}
-
+    @include('permohonan.partials.kaki')
 @endsection
