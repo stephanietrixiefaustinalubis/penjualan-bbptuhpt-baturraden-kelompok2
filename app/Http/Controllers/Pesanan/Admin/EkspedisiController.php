@@ -3,47 +3,47 @@
 namespace App\Http\Controllers\Pesanan\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Pesanan\SimpanEkspedisiRequest;
 use App\Models\Ekspedisi;
-use Illuminate\Http\Request;
 
+// Modul 3. Layanan ekspedisi (wireframe 36, FR-3.13).
 class EkspedisiController extends Controller
 {
-    private function aturan(): array
-    {
-        return [
-            'kurir' => ['required', 'string', 'max:50'],
-            'layanan' => ['required', 'string', 'max:50'],
-            'estimasi' => ['required', 'string', 'max:50'],
-            'biaya' => ['required', 'numeric', 'min:0'],
-            'status_aktif' => ['required', 'boolean'],
-        ];
-    }
-
     public function index()
     {
-        $ekspedisi = Ekspedisi::orderBy('kurir')->orderBy('layanan')->get();
-
-        return view('GANTI_DENGAN_NAMA_VIEW_YANG_ADA', compact('ekspedisi'));
+        return view('admin.ekspedisi.index', ['items' => Ekspedisi::orderBy('kurir')->get()]);
     }
 
-    public function store(Request $request)
+    public function store(SimpanEkspedisiRequest $request)
     {
-        Ekspedisi::create($request->validate($this->aturan()));
+        Ekspedisi::create($this->data($request));
 
-        return back()->with('success', 'Ekspedisi berhasil ditambahkan.');
+        return back()->with('sukses', 'Layanan ditambahkan.');
     }
 
-    public function update(Request $request, Ekspedisi $ekspedisi)
+    public function update(SimpanEkspedisiRequest $request, Ekspedisi $ekspedisi)
     {
-        $ekspedisi->update($request->validate($this->aturan()));
+        $ekspedisi->update($this->data($request));
 
-        return back()->with('success', 'Ekspedisi berhasil diperbarui.');
+        return back()->with('sukses', 'Layanan diperbarui.');
     }
 
     public function destroy(Ekspedisi $ekspedisi)
     {
+        // Layanan yang pernah dipakai tetap disimpan agar riwayat pesanan utuh.
+        if ($ekspedisi->pesanan()->exists()) {
+            $ekspedisi->update(['status_aktif' => false]);
+
+            return back()->with('sukses', 'Layanan sudah pernah dipakai, jadi dinonaktifkan.');
+        }
+
         $ekspedisi->delete();
 
-        return back()->with('success', 'Ekspedisi berhasil dihapus.');
+        return back()->with('sukses', 'Layanan dihapus.');
+    }
+
+    private function data(SimpanEkspedisiRequest $request): array
+    {
+        return array_merge($request->validated(), ['status_aktif' => $request->boolean('status_aktif')]);
     }
 }

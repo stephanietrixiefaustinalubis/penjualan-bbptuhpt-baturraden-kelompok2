@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Ekspedisi extends Model
 {
     protected $table = 'ekspedisi';
     protected $primaryKey = 'id_ekspedisi';
+    public $timestamps = false;
 
     protected $fillable = ['kurir', 'layanan', 'estimasi', 'biaya', 'status_aktif'];
 
@@ -17,5 +19,10 @@ class Ekspedisi extends Model
             'biaya' => 'decimal:2',
             'status_aktif' => 'boolean',
         ];
+    }
+
+    public function pesanan(): HasMany
+    {
+        return $this->hasMany(Pesanan::class, 'id_ekspedisi', 'id_ekspedisi');
     }
 }
