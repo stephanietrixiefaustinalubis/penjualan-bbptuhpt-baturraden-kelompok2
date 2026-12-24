@@ -1,16 +1,13 @@
 @extends('layouts.app')
 @section('judul', 'Permohonan Terkirim')
 @section('isi')
-
-    <h1>Permohonan Terkirim</h1>
-    <p class="sub">Wireframe: 13-permohonan-terkirim &middot; FR-4.4</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Nomor permohonan dan batas waktu surat balasan.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
+    @include('permohonan.partials.gaya')
+    @include('permohonan.partials.hero', ['judul' => 'Permohonan Terkirim', 'teks' => 'Terima kasih. Permohonanmu sudah kami terima.'])
+    <div class="kartu pm-tengah">
+        <div class="pm-centang">✓</div>
+        <p>Nomor permohonan <strong>{{ $item->no_permohonan }}</strong> ({{ $item->ringkasan }}).</p>
+        <p>Surat balasan diterbitkan paling lambat {{ $item->batas_surat_balasan?->format('d-m-Y') }}.</p>
+        <a class="tombol pm-penuh" style="background:var(--pm-tua);color:#fff" href="{{ route('permohonan.show', $item) }}">Lacak permohonan</a>
     </div>
-
-    {-- TODO: isi halaman di sini --}
-
+    @include('permohonan.partials.kaki')
 @endsection
