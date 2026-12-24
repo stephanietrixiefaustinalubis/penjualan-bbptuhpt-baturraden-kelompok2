@@ -26,7 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/pesanan/{pesanan}/pembayaran', [PembayaranController::class, 'show'])->name('pembayaran.show'); // 07
     Route::post('/pesanan/{pesanan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
     Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');     // 08-batal
-    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');              // 08
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');    // 08
 });
 
 Route::prefix('admin')->name('admin.')
@@ -39,6 +39,7 @@ Route::prefix('admin')->name('admin.')
         Route::post('/pesanan/{pesanan}/pengiriman', [PesananAdminController::class, 'pengiriman'])->name('pesanan.pengiriman');
 
         Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');  // 26
+        Route::get('/transaksi/{pembayaran}/bukti', [TransaksiController::class, 'bukti'])->name('transaksi.bukti');
         Route::post('/transaksi/{pembayaran}/verifikasi', [TransaksiController::class, 'verifikasi'])->name('transaksi.verifikasi');
         Route::post('/transaksi/{pembayaran}/tolak', [TransaksiController::class, 'tolak'])->name('transaksi.tolak');
 
