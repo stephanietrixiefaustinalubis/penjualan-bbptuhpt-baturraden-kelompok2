@@ -1,16 +1,10 @@
 @extends('layouts.app')
 @section('judul', 'Bayar di Tempat')
+@section('subjudul', 'Pesanan '.$item->no_pesanan)
 @section('isi')
-
-    <h1>Bayar di Tempat</h1>
-    <p class="sub">Wireframe: 07-pembayaran-bayar-ditempat &middot; FR-3.5</p>
-
-    <div class="kerangka">
-        <strong>Kerangka.</strong> Petunjuk bayar saat barang diterima atau diambil.
-        Lihat <code>docs/DESAIN.md</code> untuk peta halaman dan <code>docs/user-flow.md</code> untuk urutannya.
-        Hapus kotak ini setelah halaman diisi.
-    </div>
-
-    {-- TODO: isi halaman di sini --}
-
+<div class="card" style="text-align:center;padding:32px">
+    <h2 class="h2">Rp {{ number_format((float) $item->total, 0, ',', '.') }} tunai</h2>
+    <p>Siapkan uang sesuai total. Dibayar saat diambil di BBPTUHPT Baturraden atau saat pesanan diterima.</p>
+    <a class="btn btn-p" href="{{ route('pesanan.show', $item) }}">Lihat Status</a>
+</div>
 @endsection
