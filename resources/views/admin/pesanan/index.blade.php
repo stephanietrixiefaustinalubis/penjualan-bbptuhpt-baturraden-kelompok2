@@ -33,6 +33,6 @@
             </tbody>
         </table>
     </div>
-    {{ $items->links() }}
+    {{ $items->links('partials.halaman') }}
 </div>
 @endsection

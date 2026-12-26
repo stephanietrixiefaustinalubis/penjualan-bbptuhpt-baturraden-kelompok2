@@ -1,66 +1,54 @@
 @extends('layouts.app')
-
-@section('judul', 'Chat Admin')
-
+@section('judul', 'Hubungi Admin Kami')
+@section('subjudul', 'Tanyakan stok, kondisi hewan, atau ongkos kirim sebelum memesan.')
 @section('isi')
-<h1>Hubungi Admin Kami</h1>
-<p class="sub">Tanyakan stok, kondisi hewan, atau ongkos kirim sebelum memesan.</p>
 
-<div class="kartu">
-    <strong>Admin BBPTUHPT Baturraden</strong>
-    <p class="sub">Online &middot; biasanya membalas dalam 15 menit</p>
-</div>
-
-<div class="kartu" id="daftar-pesan">
-    @forelse ($pesan as $p)
-        @php($saya = (int) $p->id_pengirim === (int) auth()->id())
-        <div class="pesan {{ $saya ? 'pesan-saya' : 'pesan-admin' }}">
-            <div>{{ $p->isi }}</div>
-            <small>
-                {{ $saya ? 'Anda' : 'Admin' }} &middot;
-                {{ \Illuminate\Support\Carbon::parse($p->waktu)->format('d M Y H.i') }}
-            </small>
+<div class="row">
+    <div class="card chat">
+        <div class="chat-top">
+            <div class="av"><img src="{{ asset('img/logo.png') }}" alt="Logo" width="48" height="48"></div>
+            <div><b>Chat Admin BBPTUHPT Baturraden</b><span><i class="on"></i>Online · biasanya membalas dalam 15 menit</span></div>
         </div>
-    @empty
-        <p class="sub">Belum ada pesan. Tulis pesan pertamamu di bawah.</p>
-    @endforelse
-</div>
-
-<form method="POST" action="{{ route('chat.store') }}">
-    @csrf
-
-    <p class="sub">Pertanyaan cepat:</p>
-    <div>
-        <button type="button" class="cepat" data-isi="Apakah stok masih ada?">Apakah stok masih ada?</button>
-        <button type="button" class="cepat" data-isi="Berapa ongkos kirim?">Berapa ongkos kirim?</button>
-        <button type="button" class="cepat" data-isi="Bisa lihat langsung ke kandang?">Bisa lihat langsung ke kandang?</button>
-        <button type="button" class="cepat" data-isi="Bagaimana cara pembayaran?">Cara pembayaran</button>
+        <div class="msgs" id="daftar-pesan">
+            @forelse ($pesan as $p)
+                @php($saya = (int) $p->id_pengirim === (int) auth()->id())
+                <div class="msg {{ $saya ? 'out' : 'in' }}">{{ $p->isi }}<small>{{ $saya ? 'Anda' : 'Admin' }} · {{ \Illuminate\Support\Carbon::parse($p->waktu)->format('d M Y H.i') }}</small></div>
+            @empty
+                <span class="day">Belum ada pesan. Tulis pesan pertamamu di bawah.</span>
+            @endforelse
+        </div>
+        <form method="POST" action="{{ route('chat.store') }}" style="margin:0">
+            @csrf
+            <div class="qr">
+                <button type="button" class="chip cepat" data-isi="Apakah stok masih ada?">Apakah stok masih ada?</button>
+                <button type="button" class="chip cepat" data-isi="Berapa ongkos kirim?">Berapa ongkos kirim?</button>
+                <button type="button" class="chip cepat" data-isi="Bisa lihat langsung ke kandang?">Bisa lihat langsung ke kandang?</button>
+                <button type="button" class="chip cepat" data-isi="Bagaimana cara pembayaran?">Cara pembayaran</button>
+            </div>
+            <div class="compose">
+                <textarea class="input" id="isi" name="isi" rows="1" maxlength="2000" placeholder="Tulis pesan untuk admin" aria-label="Pesan" required>{{ old('isi') }}</textarea>
+                <button class="btn btn-p btn-s kirim" type="submit">Kirim</button>
+            </div>
+        </form>
     </div>
-
-    <div class="kolom">
-        <label for="isi">Pesan</label>
-        <textarea id="isi" name="isi" rows="3" maxlength="2000" required>{{ old('isi') }}</textarea>
-        @error('isi') <small>{{ $message }}</small> @enderror
-    </div>
-    <button class="tombol" type="submit">Kirim</button>
-</form>
-
-<div class="kartu">
-    <strong>Info Admin</strong>
-    <p>Telepon: 0895-0511-1118 (nomor admin toko)</p>
-    <p>Jam layanan: 08.00–15.30, Senin–Sabtu</p>
-    <p>Lokasi: Jl. Peternakan No. 1, Baturraden (bisa dikunjungi dengan janji)</p>
-</div>
-
-@if ($pesananTerkait)
-    <div class="kartu">
-        <strong>Pesanan terkait</strong>
-        <p>#{{ $pesananTerkait->no_pesanan }} &middot; Rp {{ number_format((float) $pesananTerkait->total, 0, ',', '.') }}</p>
-        @if (\Illuminate\Support\Facades\Route::has('pesanan.show'))
-            <p><a href="{{ route('pesanan.show', $percakapan->id_pesanan) }}">Lihat Status Pesanan</a></p>
+    <aside class="side">
+        <div class="card faq">
+            <h3>Info Admin</h3>
+            <div class="li"><div><b>0895-0511-1118</b>Nomor admin toko</div></div>
+            <div class="li"><div><b>08.00–15.30</b>Senin–Sabtu</div></div>
+            <div class="li"><div><b>Jl. Peternakan No. 1, Baturraden</b>Bisa dikunjungi dengan janji</div></div>
+        </div>
+        @if ($pesananTerkait)
+            <div class="card faq">
+                <h3>Pesanan terkait</h3>
+                <div class="li"><div><b>#{{ $pesananTerkait->no_pesanan }}</b>Rp {{ number_format((float) $pesananTerkait->total, 0, ',', '.') }}</div></div>
+                @if (\Illuminate\Support\Facades\Route::has('pesanan.show'))
+                    <a class="btn btn-o btn-s" href="{{ route('pesanan.show', $percakapan->id_pesanan) }}">Lihat Status Pesanan</a>
+                @endif
+            </div>
         @endif
-    </div>
-@endif
+    </aside>
+</div>
 
 <script>
     // Tombol "Pertanyaan cepat" mengisi kotak pesan, pelanggan tinggal menekan Kirim.
