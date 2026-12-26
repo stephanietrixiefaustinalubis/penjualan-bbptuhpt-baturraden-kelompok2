@@ -6,38 +6,35 @@ use App\Http\Controllers\Controller;
 use App\Models\Kategori;
 use App\Models\Pesanan;
 use App\Models\Produk;
-use Illuminate\Support\Facades\DB;
 
-// Modul 1. Kerangka: isi sesuai docs/PRD.md dan docs/user-flow.md.
 class BerandaController extends Controller
 {
-    /** Beranda tamu dan beranda login (01-beranda). FR-1.3 */
+    /** Beranda tamu dan beranda login */
     public function index()
     {
-        // Ringkasan stok + kartu "Pilih Kategori" (data Modul 2).
+        // Ringkasan stok + kartu "Pilih Kategori".
         $kategori = Kategori::orderBy('id_kategori')->get()->map(function ($k) {
-            $k->total_stok = Produk::where('id_kategori', $k->id_kategori)
-                ->where('status_aktif', true)
-                ->sum('stok');
+            $aktif = Produk::where('id_kategori', $k->id_kategori)->where('status_aktif', true);
+            $contoh = (clone $aktif)->orderBy('id_produk')->first();
+            $k->total_stok = $aktif->sum('stok');
+            $k->satuan = $contoh?->satuan;
+            $k->olahan = $contoh?->cara_jual === 'pesan';
 
             return $k;
         });
 
-        // Produk terbaru, harga dari varian termurah (data Modul 2).
-        $produkTerbaru = Produk::where('status_aktif', true)
-            ->orderByDesc('id_produk')
-            ->take(4)
-            ->get()
-            ->map(function ($p) {
-                $p->harga_mulai = DB::table('varian_harga')
-                    ->where('id_produk', $p->id_produk)
-                    ->min('harga');
+        // Satu produk olahan ditampilkan di samping video profil.
+        $unggulan = Produk::with(['kategori', 'varianHarga', 'fotoProduk' => fn ($q) => $q->orderBy('urutan')])
+            ->where('status_aktif', true)
+            ->where('cara_jual', 'pesan')
+            ->orderBy('id_produk')
+            ->first();
 
-                return $p;
-            });
+        if (! view()->exists('produk.partials.kartu')) {
+            $unggulan = null;
+        }
 
-        // Kartu "Pesanan Aktif", hanya untuk yang sudah masuk (data Modul 3).
-        // SESUAIKAN nilai status dengan enum pesanan milik Modul 3.
+        // Kartu "Pesanan Aktif", hanya untuk yang sudah masuk.
         $pesananAktif = 0;
         if (auth()->check()) {
             $pesananAktif = Pesanan::where('id_pengguna', auth()->id())
@@ -45,6 +42,6 @@ class BerandaController extends Controller
                 ->count();
         }
 
-        return view('beranda.index', compact('kategori', 'produkTerbaru', 'pesananAktif'));
+        return view('beranda.index', compact('kategori', 'unggulan', 'pesananAktif'));
     }
 }
