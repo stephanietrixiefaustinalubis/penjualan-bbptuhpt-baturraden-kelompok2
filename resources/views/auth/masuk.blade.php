@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('judul', 'Masuk atau Daftar')
+@section('kelasHero', 'gerbang')
 
 @section('hero')
     <div class="page-title">
@@ -35,13 +36,15 @@
                     </div>
                     <div class="fld">
                         <label for="kata_sandi_masuk">Kata sandi</label>
-                        <input class="input" type="password" id="kata_sandi_masuk" name="kata_sandi" required>
+                        <div class="pw"><input class="input" type="password" id="kata_sandi_masuk" name="kata_sandi" required><button type="button" class="eye" aria-label="Tampilkan kata sandi">@include('partials.ikon', ['n' => 'mata2'])</button></div>
                         @error('kata_sandi') <small>{{ $message }}</small> @enderror
                     </div>
-                    <label class="ck">
-                        <input type="checkbox" name="remember" value="1">
-                        <span>Ingat saya di perangkat ini</span>
-                    </label>
+                    <div class="rowb">
+                        <label class="ck">
+                            <input type="checkbox" name="remember" value="1">
+                            <span>Ingat saya di perangkat ini</span>
+                        </label>
+                    </div>
                     <button type="submit" class="btn btn-p">Masuk</button>
                     <p class="swap">Belum punya akun? <a href="#daftar" data-tab="daftar">Daftar sekarang</a></p>
                 </form>
@@ -76,13 +79,13 @@
                     </div>
                     <div class="fld">
                         <label for="kata_sandi_daftar">Kata sandi</label>
-                        <input class="input" type="password" id="kata_sandi_daftar" name="kata_sandi" minlength="8" required>
+                        <div class="pw"><input class="input" type="password" id="kata_sandi_daftar" name="kata_sandi" minlength="8" required><button type="button" class="eye" aria-label="Tampilkan kata sandi">@include('partials.ikon', ['n' => 'mata2'])</button></div>
                         <small class="hint">Minimal 8 karakter, kombinasi huruf dan angka.</small>
                         @if ($e->has('kata_sandi')) <small>{{ $e->first('kata_sandi') }}</small> @endif
                     </div>
                     <div class="fld">
                         <label for="kata_sandi_confirmation">Ulangi kata sandi</label>
-                        <input class="input" type="password" id="kata_sandi_confirmation" name="kata_sandi_confirmation" minlength="8" required>
+                        <div class="pw"><input class="input" type="password" id="kata_sandi_confirmation" name="kata_sandi_confirmation" minlength="8" required><button type="button" class="eye" aria-label="Tampilkan kata sandi">@include('partials.ikon', ['n' => 'mata2'])</button></div>
                     </div>
                     <label class="ck">
                         <input type="checkbox" name="setuju" value="1" @checked(old('setuju'))>
@@ -108,7 +111,7 @@
         </aside>
     </div>
 
-    <p class="guest">Cuma ingin lihat-lihat? <a href="{{ route('beranda') }}">Jelajahi katalog tanpa akun</a>. Untuk memesan, kamu perlu masuk dulu.</p>
+    <p class="guest">Cuma ingin lihat-lihat? <a href="{{ route('beranda') }}">Jelajahi katalog tanpa akun</a>. Untuk mengajukan permohonan atau memesan, kamu perlu masuk dulu.</p>
 
     <script>
         (function () {
@@ -124,6 +127,12 @@
                 el.addEventListener('click', function (ev) {
                     ev.preventDefault();
                     tampil(el.dataset.tab);
+                });
+            });
+            document.querySelectorAll('.pw .eye').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var i = b.previousElementSibling;
+                    i.type = i.type === 'password' ? 'text' : 'password';
                 });
             });
             if (location.hash === '#daftar') { tampil('daftar'); }

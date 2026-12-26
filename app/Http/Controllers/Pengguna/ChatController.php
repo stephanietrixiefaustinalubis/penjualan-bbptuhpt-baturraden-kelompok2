@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Pengguna\KirimPesanRequest;
 use App\Models\Percakapan;
 use App\Models\PesanChat;
-use Illuminate\Support\Facades\DB;
+use App\Models\Pesanan;
 
 class ChatController extends Controller
 {
@@ -24,10 +24,14 @@ class ChatController extends Controller
             ->orderBy('id_pesan')
             ->get();
 
-        // Percakapan yang terkait pesanan tertentu (kolom id_pesanan boleh kosong).
-        $pesananTerkait = $percakapan->id_pesanan
-            ? DB::table('pesanan')->where('id_pesanan', $percakapan->id_pesanan)->first(['no_pesanan', 'total'])
-            : null;
+        // Pesanan yang terkait percakapan; kalau tidak ada, pesanan terakhir yang masih berjalan.
+        $pesananTerkait = Pesanan::with('itemPesanan.produk')
+            ->where('id_pengguna', auth()->id())
+            ->when($percakapan->id_pesanan,
+                fn ($q) => $q->where('id_pesanan', $percakapan->id_pesanan),
+                fn ($q) => $q->whereNotIn('status', ['Selesai', 'Dibatalkan', 'Ditolak']))
+            ->orderByDesc('id_pesanan')
+            ->first();
 
         return view('chat.index', compact('percakapan', 'pesan', 'pesananTerkait'));
     }
