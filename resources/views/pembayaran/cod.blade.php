@@ -2,9 +2,11 @@
 @section('judul', 'Bayar di Tempat')
 @section('subjudul', 'Pesanan '.$item->no_pesanan)
 @section('isi')
-<div class="card" style="text-align:center;padding:32px">
+@include('partials.tahapan', ['aktif' => 4])
+<div class="card tengah">
+    <div class="big-ok" style="font-size:36px">✓</div>
     <h2 class="h2">Rp {{ number_format((float) $item->total, 0, ',', '.') }} tunai</h2>
-    <p>Siapkan uang sesuai total. Dibayar saat diambil di BBPTUHPT Baturraden atau saat pesanan diterima.</p>
+    <p class="sub">Siapkan uang sesuai total. Dibayar saat diambil di BBPTUHPT Baturraden atau saat pesanan diterima.</p>
     <a class="btn btn-p" href="{{ route('pesanan.show', $item) }}">Lihat Status</a>
 </div>
 @endsection

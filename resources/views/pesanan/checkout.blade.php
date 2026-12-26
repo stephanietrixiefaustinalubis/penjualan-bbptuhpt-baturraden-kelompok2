@@ -1,13 +1,14 @@
 @extends('layouts.app')
 @section('judul', 'Checkout')
-@section('subjudul', 'Isi data pembeli dan pilih cara menerima pesanan.')
+@section('subjudul', 'Isi data pembeli. Pembayaran dilakukan setelah admin mengonfirmasi pesanan.')
 @section('isi')
 @php($rp = fn ($n) => 'Rp '.number_format((float) $n, 0, ',', '.'))
 
+@include('partials.tahapan', ['aktif' => 2])
+
 <form method="POST" action="{{ route('checkout.store') }}" class="row">
     @csrf
-    <div class="col-main" style="display:flex;flex-direction:column;gap:20px">
-        <div class="card form">
+    <div class="card form col-main">
             <h3>Data Pembeli</h3>
             <div class="f2">
                 <div class="fld"><label for="nama_penerima">Nama</label>
@@ -19,17 +20,18 @@
                 <textarea class="input" id="alamat_kirim" name="alamat_kirim" rows="3">{{ old('alamat_kirim', $pengguna->alamat) }}</textarea></div>
             <div class="fld"><label for="catatan">Catatan untuk penjual (opsional)</label>
                 <input class="input" id="catatan" name="catatan" value="{{ old('catatan') }}"></div>
-        </div>
-        <div class="card opts" style="padding:24px;flex-direction:column">
-            <h3>Pengiriman</h3>
-            <label class="opt"><input type="radio" name="metode_pengiriman" value="ekspedisi" @checked(old('metode_pengiriman', 'ekspedisi') === 'ekspedisi')>
-                <span><b>Antar</b><br>Dikirim ke alamatmu, ongkir dikonfirmasi admin.</span></label>
-            <label class="opt"><input type="radio" name="metode_pengiriman" value="ambil_sendiri" @checked(old('metode_pengiriman') === 'ambil_sendiri')>
-                <span><b>Ambil</b><br>Ambil sendiri di lokasi BBPTUHPT.</span></label>
+        <div>
+            <h3 style="margin-bottom:12px">Pengiriman</h3>
+            <div class="opts">
+                <label class="opt"><input type="radio" name="metode_pengiriman" value="ekspedisi" @checked(old('metode_pengiriman', 'ekspedisi') === 'ekspedisi')>
+                    <span><b>Antar</b><small>Dikirim ke alamatmu, ongkir dikonfirmasi admin.</small></span></label>
+                <label class="opt"><input type="radio" name="metode_pengiriman" value="ambil_sendiri" @checked(old('metode_pengiriman') === 'ambil_sendiri')>
+                    <span><b>Ambil</b><small>Ambil sendiri di lokasi BBPTUHPT.</small></span></label>
+            </div>
         </div>
     </div>
     <aside class="card col-side">
-        <h3>Ringkasan Pesanan</h3>
+        <h3 class="h2" style="font-size:20px">Ringkasan Pesanan</h3>
         @foreach ($items as $i)
             <div class="sum"><span>{{ $i->produk->nama_produk }} ×{{ $i->jumlah }}</span><b>{{ $rp($i->harga * $i->jumlah) }}</b></div>
         @endforeach

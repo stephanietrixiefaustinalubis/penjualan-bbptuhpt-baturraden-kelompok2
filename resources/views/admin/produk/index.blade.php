@@ -46,6 +46,6 @@
             </tbody>
         </table>
     </div>
-    <div style="margin-top:14px">{{ $items->links() }}</div>
+    <div style="margin-top:14px">{{ $items->links('partials.halaman') }}</div>
 </div>
 @endsection
