@@ -1,0 +1,710 @@
+{
+  "BBP-SPR-001": {
+    "sub": "Friesian Holstein (FH) · asal Selandia Baru",
+    "checks": [
+      "Dokumen kesehatan dan vaksin tersedia",
+      "Bisa dilihat langsung di kandang, dengan janji",
+      "Petugas mengabari stok dan waktu pengambilan"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "definisi",
+        "Definisi & Jenis"
+      ],
+      [
+        "alur",
+        "Alur"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [],
+    "kv": [
+      [
+        "Kategori",
+        "Bibit Sapi"
+      ],
+      [
+        "Jenis / ras",
+        "Sapi Perah"
+      ],
+      [
+        "Umur",
+        "10 – 12 bulan"
+      ],
+      [
+        "Berat badan",
+        "300 kg"
+      ],
+      [
+        "Jenis kelamin",
+        "Jantan"
+      ],
+      [
+        "Stok",
+        "12 ekor"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"definisi\"><div class=\"hd\"><h3>Definisi &amp; Jenis</h3><span class=\"tag\">Sapi perah</span></div><p style=\"margin:0 0 14px\">Sapi perah adalah sapi yang dibudidayakan khusus untuk menghasilkan susu dalam jumlah tinggi. Bibit sapi perah BBPTUHPT Baturraden berasal dari indukan dan pejantan terseleksi, sehat, dan dilengkapi catatan silsilah, sehingga cocok sebagai bibit pengembangan usaha peternakan sapi perah.</p><div style=\"display:flex;gap:14px;flex-wrap:wrap\"><div style=\"flex:1;min-width:230px;border:1.5px solid #384929;border-radius:16px;padding:16px 18px;background:#F3F5E7\"><b style=\"color:#1F2D13;font-size:16px\">Friesian Holstein (FH)</b><span class=\"tag\" style=\"margin-left:8px\">Produk ini</span><p style=\"margin:6px 0 0;font-size:14px;line-height:1.55;color:#6B6046\">Ras murni asal Belanda. Produksi susu tinggi, sekitar 18 – 25 liter per hari, tubuh besar dengan warna belang hitam putih.</p></div><div style=\"flex:1;min-width:230px;border:1.5px solid #D9D6C0;border-radius:16px;padding:16px 18px;background:#fff\"><b style=\"color:#1F2D13;font-size:16px\">Peranakan Friesian Holstein (PFH)</b><p style=\"margin:6px 0 0;font-size:14px;line-height:1.55;color:#6B6046\">Hasil persilangan FH dengan sapi lokal. Lebih tahan iklim tropis dan pakan sederhana, produksi susu sekitar 10 – 15 liter per hari.</p></div></div></section><section class=\"card pd-card\" id=\"alur\"><div class=\"hd\"><h3>Alur Pembelian Bibit</h3><span class=\"tag\">Sesuai SOP</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px\"><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">1</div><b style=\"font-size:14px;color:#1F2D13\">Ajukan permohonan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Isi form online dan unggah 7 persyaratan</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">2</div><b style=\"font-size:14px;color:#1F2D13\">Surat balasan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Dari Kepala Balai, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">3</div><b style=\"font-size:14px;color:#1F2D13\">Koordinasi petugas</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Info stok dan waktu pengambilan, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">4</div><b style=\"font-size:14px;color:#1F2D13\">Kontrak &amp; pembayaran</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Tanda tangani kontrak, lalu pilih Transfer atau COD</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">5</div><b style=\"font-size:14px;color:#1F2D13\">Bayar (Transfer / COD)</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Non-tunai lewat Pos, bank, atau marketplace</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">6</div><b style=\"font-size:14px;color:#1F2D13\">Serah terima</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Bibit dan dokumen diserahkan, bibit siap dikirim</small></div></div><p class=\"pg-note\" style=\"margin:16px 0 0\">Sapi dan kambing tidak dijual langsung di web. Website ini dipakai untuk mengajukan permohonan dan memantau statusnya. Kalau permohonan ditolak, surat balasan mencantumkan alasannya.</p></section>",
+    "badge": "Sapi Perah",
+    "pdesc": "Ras Friesian Holstein (FH) untuk usaha sapi perah. Sehat dan tercatat silsilahnya.",
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg>10–12 bln",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M6 20h12l-1.5-12h-9z\"></path><circle cx=\"12\" cy=\"5.5\" r=\"2.5\"></circle></svg>300 kg",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><circle cx=\"10\" cy=\"14\" r=\"5\"></circle><path d=\"M14 10l6-6M15 4h5v5\"></path></svg>Jantan"
+    ],
+    "nama": "Bibit Sapi Perah",
+    "info": {
+      "intro": "Perkiraan harga per ekor menurut umur. Bibit tidak dijual langsung di web, jadi harga pasti tercantum di kontrak kerja sama setelah permohonan disetujui.",
+      "note": "Berat badan juga memengaruhi harga. Pembayaran lewat Transfer atau COD."
+    },
+    "harga_unit": "",
+    "foto": 8,
+    "min": 0,
+    "nama_asli": "Sapi Perah",
+    "lainnya": [
+      "BBP-KSA-001",
+      "BBP-RPT-002",
+      "BBP-SSU-001"
+    ]
+  },
+  "BBP-KSA-001": {
+    "sub": "Saanen · asal indukan Turi, Sleman",
+    "checks": [
+      "Dokumen kesehatan dan vaksin tersedia",
+      "Bisa dilihat langsung di kandang, dengan janji",
+      "Petugas mengabari stok dan waktu pengambilan"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "definisi",
+        "Definisi & Jenis"
+      ],
+      [
+        "alur",
+        "Alur"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [
+      [
+        "Stok",
+        "8 ekor"
+      ],
+      [
+        "Umur",
+        "8 – 12 bulan"
+      ],
+      [
+        "Berat badan",
+        "50 kg"
+      ],
+      [
+        "Jenis kelamin",
+        "Betina"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "kv": [
+      [
+        "Kategori",
+        "Bibit Kambing"
+      ],
+      [
+        "Jenis / ras",
+        "Kambing Saanen"
+      ],
+      [
+        "Umur",
+        "8 – 12 bulan"
+      ],
+      [
+        "Berat badan",
+        "50 kg"
+      ],
+      [
+        "Jenis kelamin",
+        "Betina"
+      ],
+      [
+        "Stok",
+        "8 ekor"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"definisi\"><div class=\"hd\"><h3>Definisi &amp; Jenis</h3><span class=\"tag\">Kambing perah</span></div><p style=\"margin:0 0 14px\">Kambing perah adalah kambing yang dibudidayakan untuk menghasilkan susu. Bibit kambing perah BBPTUHPT Baturraden berasal dari indukan terseleksi yang sehat, produktif, dan tercatat silsilahnya, cocok untuk pengembangan usaha kambing perah skala rumah tangga maupun kelompok.</p><div style=\"display:flex;gap:14px;flex-wrap:wrap\"><div style=\"flex:1;min-width:230px;border:1.5px solid #384929;border-radius:16px;padding:16px 18px;background:#F3F5E7\"><b style=\"color:#1F2D13;font-size:16px\">Saanen</b><span class=\"tag\" style=\"margin-left:8px\">Produk ini</span><p style=\"margin:6px 0 0;font-size:14px;line-height:1.55;color:#6B6046\">Ras asal Swiss, bulu putih, tubuh besar. Produksi susu tinggi, sekitar 2 – 3 liter per hari, namun lebih peka terhadap panas.</p></div><div style=\"flex:1;min-width:230px;border:1.5px solid #D9D6C0;border-radius:16px;padding:16px 18px;background:#fff\"><b style=\"color:#1F2D13;font-size:16px\">Peranakan Etawa (PE)</b><p style=\"margin:6px 0 0;font-size:14px;line-height:1.55;color:#6B6046\">Hasil persilangan Etawa dengan kambing lokal. Tangguh dan mudah beradaptasi, telinga panjang menggantung, produksi susu sekitar 1 – 2 liter per hari.</p></div></div></section><section class=\"card pd-card\" id=\"alur\"><div class=\"hd\"><h3>Alur Pembelian Bibit</h3><span class=\"tag\">Sesuai SOP</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px\"><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">1</div><b style=\"font-size:14px;color:#1F2D13\">Ajukan permohonan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Isi form online dan unggah 7 persyaratan</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">2</div><b style=\"font-size:14px;color:#1F2D13\">Surat balasan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Dari Kepala Balai, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">3</div><b style=\"font-size:14px;color:#1F2D13\">Koordinasi petugas</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Info stok dan waktu pengambilan, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">4</div><b style=\"font-size:14px;color:#1F2D13\">Kontrak &amp; pembayaran</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Tanda tangani kontrak, lalu pilih Transfer atau COD</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">5</div><b style=\"font-size:14px;color:#1F2D13\">Bayar (Transfer / COD)</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Non-tunai lewat Pos, bank, atau marketplace</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">6</div><b style=\"font-size:14px;color:#1F2D13\">Serah terima</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Bibit dan dokumen diserahkan, bibit siap dikirim</small></div></div><p class=\"pg-note\" style=\"margin:16px 0 0\">Sapi dan kambing tidak dijual langsung di web. Website ini dipakai untuk mengajukan permohonan dan memantau statusnya. Kalau permohonan ditolak, surat balasan mencantumkan alasannya.</p></section>",
+    "badge": "Bibit Kambing",
+    "pdesc": "Ras asal Swiss berbulu putih, dikenal dengan produksi susunya yang tinggi.",
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg>8–12 bln",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M6 20h12l-1.5-12h-9z\"></path><circle cx=\"12\" cy=\"5.5\" r=\"2.5\"></circle></svg>50 kg",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><circle cx=\"10\" cy=\"14\" r=\"5\"></circle><path d=\"M14 10l6-6M15 4h5v5\"></path></svg>Betina"
+    ],
+    "nama": "Kambing Perah Saanen",
+    "info": {
+      "intro": "Perkiraan harga per ekor menurut umur. Bibit tidak dijual langsung di web, jadi harga pasti tercantum di kontrak kerja sama setelah permohonan disetujui.",
+      "note": "Berat badan juga memengaruhi harga. Pembayaran lewat Transfer atau COD."
+    },
+    "harga_unit": "",
+    "foto": 8,
+    "min": 0,
+    "lainnya": [
+      "BBP-SPR-001",
+      "BBP-RPT-001",
+      "BBP-YGT-001"
+    ]
+  },
+  "BBP-KPE-001": {
+    "sub": "Peranakan Etawa (PE) · asal indukan BBPTUHPT Baturraden",
+    "checks": [
+      "Dokumen kesehatan dan vaksin tersedia",
+      "Bisa dilihat langsung di kandang, dengan janji",
+      "Petugas mengabari stok dan waktu pengambilan"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "definisi",
+        "Definisi & Jenis"
+      ],
+      [
+        "alur",
+        "Alur"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [
+      [
+        "Stok",
+        "5 ekor"
+      ],
+      [
+        "Umur",
+        "8 – 12 bulan"
+      ],
+      [
+        "Berat badan",
+        "25 kg"
+      ],
+      [
+        "Jenis kelamin",
+        "Jantan"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "kv": [
+      [
+        "Kategori",
+        "Bibit Kambing"
+      ],
+      [
+        "Jenis / ras",
+        "Kambing Perah PE"
+      ],
+      [
+        "Umur",
+        "8 – 12 bulan"
+      ],
+      [
+        "Berat badan",
+        "25 kg"
+      ],
+      [
+        "Jenis kelamin",
+        "Jantan"
+      ],
+      [
+        "Stok",
+        "5 ekor"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"definisi\"><div class=\"hd\"><h3>Definisi &amp; Jenis</h3><span class=\"tag\">Kambing perah</span></div><p style=\"margin:0 0 14px\">Kambing perah adalah kambing yang dibudidayakan untuk menghasilkan susu. Bibit kambing perah BBPTUHPT Baturraden berasal dari indukan terseleksi yang sehat, produktif, dan tercatat silsilahnya, cocok untuk pengembangan usaha kambing perah skala rumah tangga maupun kelompok.</p><div style=\"display:flex;gap:14px;flex-wrap:wrap\"><div style=\"flex:1;min-width:230px;border:1.5px solid #D9D6C0;border-radius:16px;padding:16px 18px;background:#fff\"><b style=\"color:#1F2D13;font-size:16px\">Saanen</b><p style=\"margin:6px 0 0;font-size:14px;line-height:1.55;color:#6B6046\">Ras asal Swiss, bulu putih, tubuh besar. Produksi susu tinggi, sekitar 2 – 3 liter per hari, namun lebih peka terhadap panas.</p></div><div style=\"flex:1;min-width:230px;border:1.5px solid #384929;border-radius:16px;padding:16px 18px;background:#F3F5E7\"><b style=\"color:#1F2D13;font-size:16px\">Peranakan Etawa (PE)</b><span class=\"tag\" style=\"margin-left:8px\">Produk ini</span><p style=\"margin:6px 0 0;font-size:14px;line-height:1.55;color:#6B6046\">Hasil persilangan Etawa dengan kambing lokal. Tangguh dan mudah beradaptasi, telinga panjang menggantung, produksi susu sekitar 1 – 2 liter per hari.</p></div></div></section><section class=\"card pd-card\" id=\"alur\"><div class=\"hd\"><h3>Alur Pembelian Bibit</h3><span class=\"tag\">Sesuai SOP</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px\"><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">1</div><b style=\"font-size:14px;color:#1F2D13\">Ajukan permohonan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Isi form online dan unggah 7 persyaratan</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">2</div><b style=\"font-size:14px;color:#1F2D13\">Surat balasan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Dari Kepala Balai, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">3</div><b style=\"font-size:14px;color:#1F2D13\">Koordinasi petugas</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Info stok dan waktu pengambilan, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">4</div><b style=\"font-size:14px;color:#1F2D13\">Kontrak &amp; pembayaran</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Tanda tangani kontrak, lalu pilih Transfer atau COD</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">5</div><b style=\"font-size:14px;color:#1F2D13\">Bayar (Transfer / COD)</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Non-tunai lewat Pos, bank, atau marketplace</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">6</div><b style=\"font-size:14px;color:#1F2D13\">Serah terima</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Bibit dan dokumen diserahkan, bibit siap dikirim</small></div></div><p class=\"pg-note\" style=\"margin:16px 0 0\">Sapi dan kambing tidak dijual langsung di web. Website ini dipakai untuk mengajukan permohonan dan memantau statusnya. Kalau permohonan ditolak, surat balasan mencantumkan alasannya.</p></section>",
+    "badge": "Bibit Kambing",
+    "pdesc": "Silangan Etawa dan kambing lokal. Tangguh dan mudah beradaptasi.",
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg>8–12 bln",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M6 20h12l-1.5-12h-9z\"></path><circle cx=\"12\" cy=\"5.5\" r=\"2.5\"></circle></svg>25 kg",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><circle cx=\"10\" cy=\"14\" r=\"5\"></circle><path d=\"M14 10l6-6M15 4h5v5\"></path></svg>Jantan"
+    ],
+    "nama": "Kambing Perah PE",
+    "info": {
+      "intro": "Perkiraan harga per ekor menurut umur. Bibit tidak dijual langsung di web, jadi harga pasti tercantum di kontrak kerja sama setelah permohonan disetujui.",
+      "note": "Berat badan juga memengaruhi harga. Pembayaran lewat Transfer atau COD."
+    },
+    "harga_unit": "",
+    "foto": 8,
+    "min": 0,
+    "lainnya": [
+      "BBP-KSA-001",
+      "BBP-SPR-001",
+      "BBP-RPT-001"
+    ]
+  },
+  "BBP-RPT-001": {
+    "sub": "Pennisetum purpureum cv. Mott · Baturraden",
+    "checks": [
+      "Segar, dipanen pada umur 40 – 45 hari",
+      "Bisa dilihat langsung di kebun, dengan janji",
+      "Admin konfirmasi stok & ongkir lewat Chat Admin"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "asal",
+        "Panen & Penyimpanan"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [],
+    "kv": [
+      [
+        "Kategori",
+        "Hijauan Pakan"
+      ],
+      [
+        "Jenis",
+        "Rumput Odot"
+      ],
+      [
+        "Panen",
+        "1 hari lalu"
+      ],
+      [
+        "Min. order",
+        "10 kg"
+      ],
+      [
+        "Kemasan",
+        "Ikat / karung"
+      ],
+      [
+        "Stok",
+        "500 kg"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"asal\"><div class=\"hd\"><h3>Panen &amp; Penyimpanan</h3><span class=\"tag\">Kualitas</span></div><ul style=\"display:flex;flex-direction:column;gap:12px\"><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Dipanen dari kebun BBPTUHPT Baturraden, 1 hari sebelum pengiriman</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Dikemas dalam ikat atau karung, sekitar 10 kg per ikat</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Tahan 2 – 3 hari bila disimpan di tempat teduh dan tidak lembap</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Pengambilan atau pengiriman mengikuti jadwal hasil koordinasi petugas</li></ul></section><section class=\"card pd-card\" id=\"alur\"><div class=\"hd\"><h3>Alur Pembelian Hijauan</h3><span class=\"tag\">Sesuai SOP</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px\"><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">1</div><b style=\"font-size:14px;color:#1F2D13\">Ajukan permohonan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Isi form online dan unggah 7 persyaratan</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">2</div><b style=\"font-size:14px;color:#1F2D13\">Surat balasan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Dari Kepala Balai, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">3</div><b style=\"font-size:14px;color:#1F2D13\">Koordinasi petugas</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Info stok dan waktu pengambilan, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">4</div><b style=\"font-size:14px;color:#1F2D13\">Kontrak &amp; pembayaran</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Tanda tangani kontrak, lalu pilih Transfer atau COD</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">5</div><b style=\"font-size:14px;color:#1F2D13\">Bayar (Transfer / COD)</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Non-tunai lewat Pos, bank, atau marketplace</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">6</div><b style=\"font-size:14px;color:#1F2D13\">Serah terima</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Bibit dan dokumen diserahkan, bibit siap dikirim</small></div></div><p class=\"pg-note\" style=\"margin:16px 0 0\">Sapi dan kambing tidak dijual langsung di web. Website ini dipakai untuk mengajukan permohonan dan memantau statusnya. Kalau permohonan ditolak, surat balasan mencantumkan alasannya.</p></section>",
+    "badge": "Hijauan Pakan",
+    "pdesc": "Hijauan berdaun lebar dan lembut, disukai sapi dan kambing. Dipanen segar dari kebun balai.",
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg>Segar",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M21 8l-9-5-9 5v8l9 5 9-5z\"></path><path d=\"M3 8l9 5 9-5M12 13v8\"></path></svg>Min. 10 kg"
+    ],
+    "nama": "Rumput Odot",
+    "info": {
+      "intro": "Harga per kg menurut bentuknya. Hijauan tidak dipesan lewat keranjang, tetapi lewat Ajukan Permohonan. Stok, jumlah, dan ongkos kirim dikonfirmasi saat koordinasi petugas.",
+      "note": "Paket tersedia: 10 kg, 25 kg, 50 kg, 100 kg. Ongkos kirim dihitung admin sesuai berat dan tujuan."
+    },
+    "harga_unit": "",
+    "foto": 4,
+    "min": 0,
+    "lainnya": [
+      "BBP-RPT-002",
+      "BBP-IDG-001",
+      "BBP-SPR-001"
+    ]
+  },
+  "BBP-RPT-002": {
+    "sub": "Pennisetum purpureum x Pennisetum typhoides · Baturraden",
+    "checks": [
+      "Segar, dipanen pada umur panen optimal",
+      "Bisa dilihat langsung di kebun, dengan janji",
+      "Admin konfirmasi stok & ongkir lewat Chat Admin"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "asal",
+        "Panen & Penyimpanan"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [],
+    "kv": [
+      [
+        "Kategori",
+        "Hijauan Pakan"
+      ],
+      [
+        "Jenis",
+        "Rumput Raja"
+      ],
+      [
+        "Panen",
+        "1 hari lalu"
+      ],
+      [
+        "Min. order",
+        "10 kg"
+      ],
+      [
+        "Kemasan",
+        "Ikat / karung"
+      ],
+      [
+        "Stok",
+        "500 kg"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"asal\"><div class=\"hd\"><h3>Panen &amp; Penyimpanan</h3><span class=\"tag\">Kualitas</span></div><ul style=\"display:flex;flex-direction:column;gap:12px\"><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Dipanen dari kebun BBPTUHPT Baturraden, 1 hari sebelum pengiriman</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Dikemas dalam ikat atau karung, sekitar 10 kg per ikat</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Tahan 2 – 3 hari bila disimpan di tempat teduh dan tidak lembap</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Pengambilan atau pengiriman mengikuti jadwal hasil koordinasi petugas</li></ul></section><section class=\"card pd-card\" id=\"alur\"><div class=\"hd\"><h3>Alur Pembelian Hijauan</h3><span class=\"tag\">Sesuai SOP</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px\"><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">1</div><b style=\"font-size:14px;color:#1F2D13\">Ajukan permohonan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Isi form online dan unggah 7 persyaratan</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">2</div><b style=\"font-size:14px;color:#1F2D13\">Surat balasan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Dari Kepala Balai, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">3</div><b style=\"font-size:14px;color:#1F2D13\">Koordinasi petugas</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Info stok dan waktu pengambilan, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">4</div><b style=\"font-size:14px;color:#1F2D13\">Kontrak &amp; pembayaran</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Tanda tangani kontrak, lalu pilih Transfer atau COD</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">5</div><b style=\"font-size:14px;color:#1F2D13\">Bayar (Transfer / COD)</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Non-tunai lewat Pos, bank, atau marketplace</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">6</div><b style=\"font-size:14px;color:#1F2D13\">Serah terima</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Bibit dan dokumen diserahkan, bibit siap dikirim</small></div></div><p class=\"pg-note\" style=\"margin:16px 0 0\">Sapi dan kambing tidak dijual langsung di web. Website ini dipakai untuk mengajukan permohonan dan memantau statusnya. Kalau permohonan ditolak, surat balasan mencantumkan alasannya.</p></section>",
+    "badge": "Hijauan Pakan",
+    "pdesc": "Rumput gajah raja bertekstur tinggi, produksi biomassa besar dan bernutrisi baik. Dipanen segar.",
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg>Segar",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M21 8l-9-5-9 5v8l9 5 9-5z\"></path><path d=\"M3 8l9 5 9-5M12 13v8\"></path></svg>Min. 10 kg"
+    ],
+    "nama": "Rumput Raja",
+    "info": {
+      "intro": "Harga per kg menurut bentuknya. Hijauan tidak dipesan lewat keranjang, tetapi lewat Ajukan Permohonan. Stok, jumlah, dan ongkos kirim dikonfirmasi saat koordinasi petugas.",
+      "note": "Paket tersedia: 10 kg, 25 kg, 50 kg, 100 kg. Ongkos kirim dihitung admin sesuai berat dan tujuan."
+    },
+    "harga_unit": "",
+    "foto": 4,
+    "min": 0,
+    "lainnya": [
+      "BBP-RPT-001",
+      "BBP-IDG-001",
+      "BBP-SPR-001"
+    ]
+  },
+  "BBP-IDG-001": {
+    "sub": "Indigofera zollingeriana · bibit polibag",
+    "checks": [
+      "Bibit sehat dan siap tanam",
+      "Bisa dilihat langsung di pembibitan, dengan janji",
+      "Admin konfirmasi stok & ongkir lewat Chat Admin"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "asal",
+        "Panen & Penyimpanan"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [],
+    "kv": [
+      [
+        "Kategori",
+        "Hijauan Pakan"
+      ],
+      [
+        "Jenis",
+        "Rumput Indigofera"
+      ],
+      [
+        "Tinggi bibit",
+        "30 – 40 cm"
+      ],
+      [
+        "Min. order",
+        "10 Polibag"
+      ],
+      [
+        "Kemasan",
+        "Polibag"
+      ],
+      [
+        "Stok",
+        "300 Polibag"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"asal\"><div class=\"hd\"><h3>Panen &amp; Penyimpanan</h3><span class=\"tag\">Kualitas</span></div><ul style=\"display:flex;flex-direction:column;gap:12px\"><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Dibibitkan di BBPTUHPT Baturraden, tinggi bibit 30 – 40 cm</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Dikemas per polibag, ditata dalam kardus atau keranjang</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Simpan di tempat teduh dan siram setiap hari sebelum ditanam</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Pengambilan atau pengiriman mengikuti jadwal hasil koordinasi petugas</li></ul></section><section class=\"card pd-card\" id=\"alur\"><div class=\"hd\"><h3>Alur Pembelian Hijauan</h3><span class=\"tag\">Sesuai SOP</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px\"><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">1</div><b style=\"font-size:14px;color:#1F2D13\">Ajukan permohonan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Isi form online dan unggah 7 persyaratan</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">2</div><b style=\"font-size:14px;color:#1F2D13\">Surat balasan</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Dari Kepala Balai, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">3</div><b style=\"font-size:14px;color:#1F2D13\">Koordinasi petugas</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Info stok dan waktu pengambilan, paling lambat 5 hari kerja</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">4</div><b style=\"font-size:14px;color:#1F2D13\">Kontrak &amp; pembayaran</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Tanda tangani kontrak, lalu pilih Transfer atau COD</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">5</div><b style=\"font-size:14px;color:#1F2D13\">Bayar (Transfer / COD)</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Non-tunai lewat Pos, bank, atau marketplace</small></div><div style=\"display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px;border:1.5px solid #E4E5CF;border-radius:14px;background:#FBFBF4\"><div style=\"width:44px;height:44px;border-radius:50%;background:#384929;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1\">6</div><b style=\"font-size:14px;color:#1F2D13\">Serah terima</b><small style=\"font-size:12.5px;line-height:1.4;color:#6B6046\">Bibit dan dokumen diserahkan, bibit siap dikirim</small></div></div><p class=\"pg-note\" style=\"margin:16px 0 0\">Sapi dan kambing tidak dijual langsung di web. Website ini dipakai untuk mengajukan permohonan dan memantau statusnya. Kalau permohonan ditolak, surat balasan mencantumkan alasannya.</p></section>",
+    "badge": "Hijauan Pakan",
+    "pdesc": "Legum pakan berprotein tinggi, cocok sebagai campuran hijauan. Dijual dalam polibag, siap tanam.",
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg>Segar",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M21 8l-9-5-9 5v8l9 5 9-5z\"></path><path d=\"M3 8l9 5 9-5M12 13v8\"></path></svg>Min. 10 Polibag"
+    ],
+    "nama": "Rumput Indigofera",
+    "info": {
+      "intro": "Harga per Polibag menurut bentuknya. Hijauan tidak dipesan lewat keranjang, tetapi lewat Ajukan Permohonan. Stok, jumlah, dan ongkos kirim dikonfirmasi saat koordinasi petugas.",
+      "note": "Paket tersedia: 10 Polibag, 25 Polibag, 50 Polibag, 100 Polibag. Ongkos kirim dihitung admin sesuai berat dan tujuan."
+    },
+    "harga_unit": "",
+    "foto": 8,
+    "min": 0,
+    "lainnya": [
+      "BBP-RPT-002",
+      "BBP-RPT-001",
+      "BBP-SPR-001"
+    ]
+  },
+  "BBP-SSU-001": {
+    "sub": "Susu sapi segar · BBPTUHPT Baturraden",
+    "checks": [
+      "Diproduksi dan dikemas secara higienis",
+      "Simpan di lemari pendingin, habiskan sebelum kedaluwarsa",
+      "Admin konfirmasi stok & ongkir lewat Chat Admin"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "asal",
+        "Rasa"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [
+      [
+        "Stok",
+        "12 botol"
+      ],
+      [
+        "Ukuran",
+        "250 ml"
+      ],
+      [
+        "Min. order",
+        "5 botol"
+      ],
+      [
+        "Kemasan",
+        "Botol"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ],
+      [
+        "Harga",
+        "Rp 6.000/250 ml"
+      ]
+    ],
+    "kv": [
+      [
+        "Kategori",
+        "Produk Olahan"
+      ],
+      [
+        "Jenis",
+        "Susu"
+      ],
+      [
+        "Ukuran",
+        "250 ml"
+      ],
+      [
+        "Min. order",
+        "5 botol"
+      ],
+      [
+        "Stok",
+        "12 botol"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"asal\"><div class=\"hd\"><h3>Rasa</h3><span class=\"tag\">Kualitas</span></div><ul style=\"display:flex;flex-direction:column;gap:12px\"><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Strawberry</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Melon</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Coklat</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Mangga</li></ul></section>",
+    "badge": "Susu Sapi",
+    "pdesc": null,
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg>Segar",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M21 8l-9-5-9 5v8l9 5 9-5z\"></path><path d=\"M3 8l9 5 9-5M12 13v8\"></path></svg>Murni"
+    ],
+    "nama": "Susu Milky Raden",
+    "harga_unit": "/250 ml",
+    "foto": 5,
+    "min": 5,
+    "lainnya": [
+      "BBP-SPR-001",
+      "BBP-SSU-001",
+      "BBP-YGT-001"
+    ]
+  },
+  "BBP-YGT-001": {
+    "sub": "Yogurt susu sapi segar · BBPTUHPT Baturraden",
+    "checks": [
+      "Diproduksi dan dikemas secara higienis",
+      "Simpan di lemari pendingin, habiskan sebelum kedaluwarsa",
+      "Admin konfirmasi stok & ongkir lewat Chat Admin"
+    ],
+    "tabs": [
+      [
+        "ringkasan",
+        "Ringkasan"
+      ],
+      [
+        "asal",
+        "Rasa"
+      ],
+      [
+        "foto",
+        "Foto"
+      ],
+      [
+        "penjual",
+        "Penjual"
+      ]
+    ],
+    "strip": [
+      [
+        "Stok",
+        "8 cup"
+      ],
+      [
+        "Ukuran",
+        "250 ml"
+      ],
+      [
+        "Min. order",
+        "5 cup"
+      ],
+      [
+        "Kemasan",
+        "Cup"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ],
+      [
+        "Harga",
+        "Rp 7.000/250 ml"
+      ]
+    ],
+    "kv": [
+      [
+        "Kategori",
+        "Produk Olahan"
+      ],
+      [
+        "Jenis",
+        "Yogurt"
+      ],
+      [
+        "Ukuran",
+        "250 ml"
+      ],
+      [
+        "Min. order",
+        "5 cup"
+      ],
+      [
+        "Stok",
+        "8 cup"
+      ],
+      [
+        "Lokasi",
+        "Baturraden"
+      ]
+    ],
+    "bagian": "<section class=\"card pd-card\" id=\"asal\"><div class=\"hd\"><h3>Rasa</h3><span class=\"tag\">Kualitas</span></div><ul style=\"display:flex;flex-direction:column;gap:12px\"><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Original</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Strawberry</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Kiwi</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Mangga</li><li style=\"display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#6B6046\"><i style=\"flex:none;color:#384929;margin-top:2px\"><svg fill=\"none\" height=\"16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"16\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg></i>Blueberry</li></ul></section>",
+    "badge": "Yogurt",
+    "pdesc": null,
+    "chips": [
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z\"></path><path d=\"M5 19l8-8\"></path></svg>Segar",
+      "<svg aria-hidden=\"true\" fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"14\"><path d=\"M21 8l-9-5-9 5v8l9 5 9-5z\"></path><path d=\"M3 8l9 5 9-5M12 13v8\"></path></svg>Murni"
+    ],
+    "nama": "Yogurt Raden",
+    "harga_unit": "/250 ml",
+    "foto": 6,
+    "min": 5,
+    "lainnya": [
+      "BBP-SPR-001",
+      "BBP-SSU-001",
+      "BBP-RPT-002"
+    ]
+  }
+}
