@@ -47,5 +47,6 @@
 </div>
 </div>
 </div>
+@include('partials.konfirmasi')
 </body>
 </html>
