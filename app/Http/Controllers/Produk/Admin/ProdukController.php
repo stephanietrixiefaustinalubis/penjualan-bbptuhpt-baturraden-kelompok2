@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Produk\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Produk\SimpanProdukRequest;
+use App\Models\FotoProduk;   // BARU: model tabel foto_produk
 use App\Models\Kategori;
 use App\Models\Produk;
 use Illuminate\Http\Request;
@@ -94,6 +95,18 @@ class ProdukController extends Controller
         });
 
         return back()->with('sukses', 'Produk dihapus.');
+    }
+
+    // BARU: hapus satu foto
+    public function hapusFoto(Produk $produk, FotoProduk $foto)
+    {
+        // tolak kalau foto ini bukan milik produk tersebut
+        abort_unless($foto->id_produk == $produk->id_produk, 404);
+
+        Storage::disk('public')->delete($foto->nama_file);   // hapus file gambar
+        $foto->delete();                                     // hapus baris di database
+
+        return back()->with('sukses', 'Foto dihapus.');
     }
 
     private function simpanFoto(Request $request, Produk $produk): void
