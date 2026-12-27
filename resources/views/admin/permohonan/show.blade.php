@@ -152,4 +152,11 @@
     </div>
 </div>
 </div>
+@if ($admin && in_array($item->status->value, ['dibatalkan', 'ditolak'], true))
+    <form method="POST" action="{{ route('admin.permohonan.destroy', $item) }}" onsubmit="return confirm('Hapus permohonan ini beserta berkasnya? Tidak bisa dikembalikan.')">
+        @csrf
+        @method('DELETE')
+        <button class="b b-d" type="submit">Hapus permohonan</button>
+    </form>
+@endif
 @endsection

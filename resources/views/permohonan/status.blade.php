@@ -236,6 +236,10 @@
     </tbody></table></div>
 </div>
 
+@if ($tahap === 'pengajuan' && $status === 'diproses')
+    <a class="btn btn-o" href="{{ route('permohonan.edit', $item) }}" style="align-self:center">Ubah Permohonan</a>
+@endif
+
 @if ($item->bisaDibatalkan())
     <form method="POST" action="{{ route('permohonan.batal', $item) }}" onsubmit="return confirm('Batalkan permohonan ini?')" style="align-self:center">
         @csrf

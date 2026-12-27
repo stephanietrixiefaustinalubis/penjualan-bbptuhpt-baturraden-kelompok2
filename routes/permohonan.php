@@ -36,6 +36,8 @@ Route::middleware(['auth', PastikanPeran::class.':pelanggan'])->group(function (
 
     Route::controller(PermohonanController::class)->prefix('permohonan/{permohonan}')->name('permohonan.')->whereNumber('permohonan')->group(function () {
         Route::get('/terkirim', 'terkirim')->name('terkirim');
+        Route::get('/ubah', 'edit')->name('edit');
+        Route::put('', 'update')->name('update');
         Route::get('/unduh/{dokumen}', 'unduh')->name('unduh');
         Route::post('/kontrak', 'setujuiKontrak')->name('kontrak');
         Route::post('/bayar', 'bayar')->name('bayar');
@@ -53,6 +55,7 @@ Route::prefix('admin/permohonan')->name('admin.permohonan.')
         Route::get('/', 'index')->name('index');
         Route::get('/berkas/{berkas}', 'berkas')->name('berkas');
         Route::get('/{permohonan}', 'show')->name('show');
+        Route::delete('/{permohonan}', 'destroy')->name('destroy');
         Route::post('/{permohonan}/surat-balasan', 'suratBalasan')->name('surat-balasan');
         Route::post('/{permohonan}/koordinasi', 'koordinasi')->name('koordinasi');
         Route::post('/{permohonan}/kontrak', 'kontrak')->name('kontrak');

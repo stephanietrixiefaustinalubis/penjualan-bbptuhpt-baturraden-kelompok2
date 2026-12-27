@@ -15,6 +15,7 @@ use App\Services\Permohonan\AksiDitolak;
 use App\Services\Permohonan\PermohonanService;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -62,6 +63,36 @@ class PermohonanAdminController extends Controller
             'item' => $permohonan,
             'sudahBayar' => $this->sudahBayar($permohonan),
         ]);
+    }
+
+    /** Hapus permohonan yang sudah dibatalkan atau ditolak, beserta berkasnya. */
+    public function destroy(Permohonan $permohonan)
+    {
+        Gate::authorize('putuskan', $permohonan); // hanya admin
+
+        $bolehDihapus = in_array($permohonan->status, [StatusPermohonan::Dibatalkan, StatusPermohonan::Ditolak], true)
+            && ! $permohonan->pembayaran()->exists()
+            && ! $permohonan->kontrak()->exists()
+            && ! $permohonan->serahTerima()->exists();
+
+        if (! $bolehDihapus) {
+            return back()->withErrors(['hapus' => 'Hanya permohonan yang dibatalkan atau ditolak, tanpa kontrak dan pembayaran, yang bisa dihapus.']);
+        }
+
+        $berkas = $permohonan->berkasPermohonan()->pluck('nama_file')
+            ->merge($permohonan->suratBalasan()->pluck('nama_file'))
+            ->filter()->all();
+
+        DB::transaction(function () use ($permohonan) {
+            // Data turunan dihapus lebih dulu karena terikat foreign key.
+            $permohonan->berkasPermohonan()->delete();
+            $permohonan->suratBalasan()->delete();
+            $permohonan->koordinasiPetugas()->delete();
+            $permohonan->delete();
+        });
+        Storage::disk('local')->delete($berkas);
+
+        return redirect()->route('admin.permohonan.index')->with('sukses', 'Permohonan dihapus.');
     }
 
     public function berkas(BerkasPermohonan $berkas)

@@ -12,6 +12,7 @@ use App\Services\Permohonan\AksiDitolak;
 use App\Services\Permohonan\PermohonanService;
 use App\Services\Produk\StokService;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -100,6 +101,45 @@ class PermohonanController extends Controller
                     ->update(['dikonfirmasi' => true, 'tanggal_selesai' => now()]);
                 $this->service->ubah($p, TahapPermohonan::Selesai, StatusPermohonan::Selesai);
             }), 'Serah terima dikonfirmasi. Permohonan selesai.');
+    }
+
+    /** Form ubah. Hanya selagi permohonan belum diproses admin. */
+    public function edit(Permohonan $permohonan)
+    {
+        Gate::authorize('lihat', $permohonan);
+        abort_unless(
+            $permohonan->tahap === TahapPermohonan::Pengajuan && $permohonan->status === StatusPermohonan::Diproses,
+            403,
+            'Permohonan yang sudah diproses tidak bisa diubah.',
+        );
+
+        return view('permohonan.ubah', ['item' => $permohonan->load('produk')]);
+    }
+
+    public function update(Request $request, Permohonan $permohonan)
+    {
+        Gate::authorize('lihat', $permohonan);
+
+        $data = $request->validate([
+            'jumlah' => ['required', 'integer', 'min:1', 'max:100000'],
+            'catatan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'jumlah.required' => 'Jumlah wajib diisi.',
+            'jumlah.integer' => 'Jumlah harus berupa angka.',
+            'jumlah.min' => 'Jumlah minimal 1.',
+            'jumlah.max' => 'Jumlah terlalu besar.',
+            'catatan.max' => 'Catatan maksimal 500 huruf.',
+        ]);
+
+        try {
+            // Baris dikunci, supaya tidak bentrok kalau admin memproses di saat yang sama.
+            $this->service->padaTahap($permohonan, TahapPermohonan::Pengajuan,
+                fn (Permohonan $p) => $p->update($data));
+        } catch (AksiDitolak $e) {
+            return redirect()->route('permohonan.show', $permohonan)->with('galat', $e->getMessage());
+        }
+
+        return redirect()->route('permohonan.show', $permohonan)->with('sukses', 'Permohonan diperbarui.');
     }
 
     public function batal(Permohonan $permohonan)
