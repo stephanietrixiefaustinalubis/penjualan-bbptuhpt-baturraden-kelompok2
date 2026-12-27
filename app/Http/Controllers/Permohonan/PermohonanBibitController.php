@@ -41,29 +41,21 @@ class PermohonanBibitController extends Controller
 
         return view('permohonan.bibit.data_diri', [
             'pengguna' => auth()->user(),
-            'produk' => $this->pilihan()->orderBy('nama_produk')->get(),
-            
-            'isian' => session(self::KUNCI, []) + session(self::KUNCI.'.awal', []),
+            'ktp' => session(self::KUNCI.'.berkas.ktp.0.asli'),
         ]);
     }
 
-    public function simpanDataDiri(DataDiriBibitRequest $request)
+    public function simpanDataDiri(DataDiriBibitRequest $request, BerkasSementara $sementara)
     {
         if (! session(self::KUNCI.'.setuju')) {
             return redirect()->route('permohonan.bibit.syarat');
         }
 
-        $data = $request->validated();
-
-        if (! $this->pilihan()->whereKey($data['id_produk'])->exists()) {
-            return back()->withInput()->with('galat', 'Produk itu tidak bisa diajukan lewat alur bibit.');
-        }
-
         // Tabel permohonan tidak punya kolom nomor HP dan alamat, jadi disimpan di akun.
-        auth()->user()->update(Arr::only($data, ['no_hp', 'alamat']));
+        auth()->user()->update($request->safe()->only(['no_hp', 'alamat']));
 
-        foreach (Arr::except($data, ['no_hp', 'alamat']) as $kolom => $nilai) {
-            session([self::KUNCI.".{$kolom}" => $nilai]);
+        if ($request->hasFile('ktp')) {
+            $sementara->simpan(self::KUNCI, 'ktp', [$request->file('ktp')]);
         }
 
         return redirect()->route('permohonan.bibit.kelengkapan');
@@ -71,7 +63,7 @@ class PermohonanBibitController extends Controller
 
     public function kelengkapan()
     {
-        if (! session(self::KUNCI.'.jumlah')) {
+        if (! session(self::KUNCI.'.berkas.ktp')) {
             return redirect()->route('permohonan.bibit.data-diri');
         }
 
@@ -80,11 +72,11 @@ class PermohonanBibitController extends Controller
 
     public function simpanKelengkapan(KelengkapanBibitRequest $request, BerkasSementara $sementara)
     {
-        if (! session(self::KUNCI.'.jumlah')) {
+        if (! session(self::KUNCI.'.berkas.ktp')) {
             return redirect()->route('permohonan.bibit.data-diri');
         }
 
-        foreach (['surat_permohonan', 'ktp', 'perkumpulan', 'kandang'] as $nama) {
+        foreach (['surat_permohonan', 'perkumpulan', 'kandang'] as $nama) {
             if ($request->hasFile($nama)) {
                 $sementara->simpan(self::KUNCI, $nama, Arr::wrap($request->file($nama)));
             }
@@ -100,8 +92,9 @@ class PermohonanBibitController extends Controller
         }
 
         return view('permohonan.bibit.pengajuan', [
-            'isian' => session(self::KUNCI),
-            'item' => $this->pilihan()->find(session(self::KUNCI.'.id_produk')),
+            // '.awal' berisi isian lama saat mengajukan ulang.
+            'isian' => session(self::KUNCI, []) + session(self::KUNCI.'.awal', []),
+            'produk' => $this->pilihan()->with('varianHarga', 'fotoProduk', 'kategori')->orderBy('id_produk')->get(),
             'pengguna' => auth()->user(),
         ]);
     }
@@ -112,11 +105,11 @@ class PermohonanBibitController extends Controller
             return redirect()->route('permohonan.bibit.kelengkapan')->with('galat', 'Data belum lengkap.');
         }
 
-        $isian = session(self::KUNCI);
+        $isian = $request->validated();
         $produk = $this->pilihan()->find($isian['id_produk']);
 
         if (! $produk) {
-            return redirect()->route('permohonan.bibit.data-diri')->with('galat', 'Produk sudah tidak tersedia.');
+            return back()->withInput()->with('galat', 'Produk itu tidak bisa diajukan lewat alur bibit.');
         }
 
         $permohonan = $service->buat([
@@ -128,7 +121,7 @@ class PermohonanBibitController extends Controller
             'jenis_kelamin' => $isian['jenis_kelamin'],
             'umur' => $isian['umur'] ?? null,
             'catatan' => $isian['catatan'] ?? null,
-        ], $isian['berkas']);
+        ], session(self::KUNCI.'.berkas'));
 
         session()->forget(self::KUNCI);
 
@@ -139,8 +132,7 @@ class PermohonanBibitController extends Controller
     {
         $berkas = session(self::KUNCI.'.berkas', []);
 
-        return session(self::KUNCI.'.jumlah')
-            && isset($berkas['surat_permohonan'], $berkas['ktp'], $berkas['kandang']);
+        return isset($berkas['surat_permohonan'], $berkas['ktp'], $berkas['kandang']);
     }
 
     private function pilihan()

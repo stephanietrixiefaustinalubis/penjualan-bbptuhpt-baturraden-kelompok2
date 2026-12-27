@@ -30,11 +30,14 @@ class PermohonanBibitTest extends TestCase
         $produk = $this->produk();
         $this->get(route('permohonan.bibit.syarat'))->assertOk();
         $this->post(route('permohonan.bibit.syarat.simpan'), ['setuju' => 1]);
-        $this->get(route('permohonan.bibit.data-diri'))->assertOk()->assertSee('Produk Uji');
-        $this->post(route('permohonan.bibit.data-diri.simpan'), [
-            'no_hp' => '08123', 'alamat' => 'Jl. A', 'id_produk' => $produk->id_produk, 'jumlah' => 1, 'jenis_kelamin' => 'jantan',
-        ]);
+        $this->get(route('permohonan.bibit.data-diri'))->assertOk()->assertSee('Foto KTP');
+        $this->post(route('permohonan.bibit.data-diri.simpan'), ['no_hp' => '08123', 'alamat' => 'Jl. A', 'ktp' => $this->pdf('ktp.pdf')]);
         $this->get(route('permohonan.bibit.kelengkapan'))->assertOk();
+        $this->post(route('permohonan.bibit.kelengkapan.simpan'), [
+            'surat_permohonan' => $this->pdf(),
+            'kandang' => [\Illuminate\Http\UploadedFile::fake()->create('k.jpg', 100, 'image/jpeg')],
+        ]);
+        $this->get(route('permohonan.bibit.pengajuan'))->assertOk()->assertSee($produk->nama_produk);
     }
 
     public function test_pengajuan_menyimpan_permohonan_dan_berkas(): void
@@ -54,8 +57,13 @@ class PermohonanBibitTest extends TestCase
     {
         $this->actingAs($this->akun());
         $this->post(route('permohonan.bibit.syarat.simpan'), ['setuju' => 1]);
-        $this->post(route('permohonan.bibit.data-diri.simpan'), [
-            'no_hp' => '08123', 'alamat' => 'Jl. A', 'id_produk' => $this->produk('kg')->id_produk, 'jumlah' => 1, 'jenis_kelamin' => 'betina',
+        $this->post(route('permohonan.bibit.data-diri.simpan'), ['no_hp' => '08123', 'alamat' => 'Jl. A', 'ktp' => $this->pdf('ktp.pdf')]);
+        $this->post(route('permohonan.bibit.kelengkapan.simpan'), [
+            'surat_permohonan' => $this->pdf(),
+            'kandang' => [\Illuminate\Http\UploadedFile::fake()->create('k.jpg', 100, 'image/jpeg')],
+        ]);
+        $this->post(route('permohonan.bibit.store'), [
+            'id_produk' => $this->produk('kg')->id_produk, 'jumlah' => 1, 'jenis_kelamin' => 'betina', 'benar' => 1,
         ])->assertSessionHas('galat');
     }
 

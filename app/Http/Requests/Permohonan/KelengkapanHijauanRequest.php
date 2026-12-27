@@ -19,9 +19,8 @@ class KelengkapanHijauanRequest extends FormRequest
         $wajib = fn (string $nama) => session("permohonan_hijauan.berkas.{$nama}") ? 'nullable' : 'required';
 
         return [
-            'surat_permohonan' => [$wajib('surat_permohonan'), 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
-            'ktp' => [$wajib('ktp'), 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
-            'perkumpulan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
+            'surat_permohonan' => [$wajib('surat_permohonan'), 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
+            'perkumpulan' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
             'kandang' => [$wajib('kandang'), 'array', 'max:5'],
             'kandang.*' => ['file', 'mimes:jpg,jpeg,png', 'max:2048'],
         ];
