@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/pesanan/{pesanan}/dibuat', [PesananController::class, 'dibuat'])->name('pesanan.dibuat');   // 06
     Route::get('/pesanan/{pesanan}/pembayaran', [PembayaranController::class, 'show'])->name('pembayaran.show'); // 07
     Route::post('/pesanan/{pesanan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
+    Route::post('/pesanan/{pesanan}/konfirmasi', [PesananController::class, 'konfirmasi'])->name('pesanan.konfirmasi'); // 08-pickup/dikirim
     Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');     // 08-batal
     Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');    // 08
 });
