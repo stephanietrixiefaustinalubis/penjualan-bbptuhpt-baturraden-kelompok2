@@ -30,7 +30,7 @@ class PermohonanHijauanTest extends TestCase
         $this->actingAs($this->akun());
         $this->get(route('permohonan.hijauan.syarat'))->assertOk();
         $this->post(route('permohonan.hijauan.syarat.simpan'), ['setuju' => 1]);
-        $this->get(route('permohonan.hijauan.data-diri'))->assertOk()->assertSee('Jumlah (kg atau polibag, sesuai jenis)');
+        $this->get(route('permohonan.hijauan.data-diri'))->assertOk()->assertSee('Foto KTP');
     }
 
     public function test_hijauan_polibag_bisa_diajukan(): void

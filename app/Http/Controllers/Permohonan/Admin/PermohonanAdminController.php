@@ -27,9 +27,21 @@ class PermohonanAdminController extends Controller
         $jenis = $request->string('jenis')->toString();
         $tahap = $request->string('tahap')->toString();
         $cari = $request->string('cari')->toString();
+        $filter = $request->string('filter')->toString();
+
+        $akhir = ['selesai', 'ditolak', 'dibatalkan'];
+        $saring = fn ($q, string $f) => match ($f) {
+            'proses' => $q->whereNotIn('status', $akhir),
+            'selesai' => $q->where('status', 'selesai'),
+            'ditolak' => $q->where('status', 'ditolak'),
+            default => $q,
+        };
 
         return view('admin.permohonan.index', [
-            'items' => Permohonan::with('pengguna', 'produk')
+            'jumlah' => collect(['' => 'Semua', 'proses' => 'Perlu diproses', 'selesai' => 'Selesai', 'ditolak' => 'Ditolak'])
+                ->map(fn ($label, $f) => [$label, $saring(Permohonan::query(), $f)->count()]),
+            'filter' => $filter,
+            'items' => $saring(Permohonan::with('pengguna', 'produk', 'serahTerimaTerakhir', 'suratBalasanTerakhir'), $filter)
                 ->when($jenis, fn ($q) => $q->jenis($jenis))
                 ->when($tahap, fn ($q) => $q->where('tahap', $tahap))
                 ->cari($cari)

@@ -40,15 +40,16 @@ trait BuatPermohonanUji
 
         $this->post(route("permohonan.{$alur}.syarat.simpan"), ['setuju' => 1]);
         $this->post(route("permohonan.{$alur}.data-diri.simpan"), [
-            'no_hp' => '08123', 'alamat' => 'Jl. A', 'id_produk' => $produk->id_produk,
-            'jumlah' => 2, 'jenis_kelamin' => 'betina',
+            'no_hp' => '08123', 'alamat' => 'Jl. A', 'ktp' => $this->pdf('ktp.pdf'),
         ]);
         $this->post(route("permohonan.{$alur}.kelengkapan.simpan"), [
-            'surat_permohonan' => $this->pdf(), 'ktp' => $this->pdf('ktp.pdf'),
+            'surat_permohonan' => $this->pdf(),
             'kandang' => [UploadedFile::fake()->create('k.jpg', 100, 'image/jpeg')],
         ]);
         $this->get(route("permohonan.{$alur}.pengajuan"))->assertOk();
-        $this->post(route("permohonan.{$alur}.store"), ['benar' => 1]);
+        $this->post(route("permohonan.{$alur}.store"), [
+            'id_produk' => $produk->id_produk, 'jumlah' => 2, 'jenis_kelamin' => 'betina', 'benar' => 1,
+        ]);
 
         return [$pemohon, Permohonan::latest('id_permohonan')->first()];
     }

@@ -17,11 +17,8 @@ class DataDiriBibitRequest extends FormRequest
         return [
             'no_hp' => ['required', 'string', 'max:20'],
             'alamat' => ['required', 'string', 'max:500'],
-            'id_produk' => ['required', 'integer'],
-            'jumlah' => ['required', 'integer', 'min:1', 'max:100000'],
-            'jenis_kelamin' => ['required', 'in:jantan,betina'],
-            'umur' => ['nullable', 'string', 'max:100'],
-            'catatan' => ['nullable', 'string', 'max:500'],
+            // KTP yang sudah diunggah tidak wajib diunggah ulang.
+            'ktp' => [session('permohonan_bibit.berkas.ktp') ? 'nullable' : 'required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
         ];
     }
 }

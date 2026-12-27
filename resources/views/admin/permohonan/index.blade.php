@@ -1,45 +1,63 @@
 @extends('layouts.admin')
-@section('judul', 'Permohonan')
+
+@section('judul', 'Permohonan Bibit & Hijauan')
+
 @section('isi')
-    <div class="hd"><div><h1 class="t">Permohonan Bibit dan Hijauan</h1><p>Periksa berkas dan jalankan tahap permohonan.</p></div></div>
-    <div class="card">
+@php
+    $tgl = fn ($d, $f = 'D, j M') => $d ? $d->locale('id')->translatedFormat($f) : '-';
+@endphp
+<div class="hd"><div><h1 class="t">Permohonan Bibit &amp; Hijauan</h1><p>Permohonan sapi, kambing, dan hijauan pakan dari pelanggan, diproses sesuai SOP.</p></div></div>
 
+<div class="chips">
+    <a class="chip" href="{{ route('admin.pesanan.index') }}">Pesanan Produk Olahan</a>
+    <a class="chip on" href="{{ route('admin.permohonan.index') }}">Permohonan Bibit &amp; Hijauan</a>
+</div>
+<div class="chips">
+    @foreach ($jumlah as $f => [$label, $n])
+        <a class="chip {{ $filter === $f ? 'on' : '' }}" href="{{ route('admin.permohonan.index', array_filter(['filter' => $f, 'cari' => $cari])) }}">{{ $label }} <small>({{ $n }})</small></a>
+    @endforeach
+</div>
+<div class="note g" style="margin-bottom:14px"><span>Alur sesuai SOP: <b>surat balasan</b> (maks. 5 hari kerja) → <b>koordinasi petugas</b> → <b>kontrak</b> → <b>pembayaran</b> → <b>serah terima</b>.</span></div>
+
+<div class="card">
     <form method="GET" class="bar">
-        <input class="inp" style="max-width:300px" name="cari" value="{{ $cari }}" placeholder="Nomor, pemohon, atau produk">
-        <select class="inp" style="width:auto" name="jenis">
-            <option value="">Semua jenis</option>
-            @foreach (['bibit', 'hijauan'] as $j)
-                <option value="{{ $j }}" @selected($jenis === $j)>{{ ucfirst($j) }}</option>
-            @endforeach
-        </select>
-        <select class="inp" style="width:auto" name="tahap">
-            <option value="">Semua tahap</option>
-            @foreach (\App\Enums\TahapPermohonan::cases() as $t)
-                <option value="{{ $t->value }}" @selected($tahap === $t->value)>{{ $t->label() }}</option>
-            @endforeach
-        </select>
-        <button class="b b-p" type="submit">Saring</button>
+        @if ($filter)<input type="hidden" name="filter" value="{{ $filter }}">@endif
+        <input class="inp" name="cari" value="{{ $cari }}" placeholder="Cari kode, pemohon, atau bibit" style="max-width:320px">
+        <button class="b b-p" type="submit">Cari</button>
     </form>
-
     <div class="tblw"><table class="tbl">
-        <tr><th>Nomor</th><th>Pemohon</th><th>Permintaan</th><th>Tahap</th><th>Status</th><th>Aksi</th></tr>
+        <thead><tr><th>Permohonan</th><th>Pemohon</th><th>Bibit / Hijauan</th><th>Tahap</th><th>Tenggat</th><th></th></tr></thead>
+        <tbody>
         @forelse ($items as $p)
+            @php
+                $berakhir = $p->status->berakhir();
+                [$pill, $warna, $tenggat] = match (true) {
+                    $p->status->value === 'ditolak' => ['Ditolak', 'bad', $p->suratBalasanTerakhir?->alasan ?? '-'],
+                    $p->status->value === 'dibatalkan' => ['Dibatalkan', 'mute', '-'],
+                    $p->status->value === 'selesai' => ['Selesai', 'ok', 'Serah terima '.$tgl($p->serahTerimaTerakhir?->tanggal_selesai, 'j M')],
+                    default => match ($p->tahap->value) {
+                        'pengajuan' => ['Perlu surat balasan', 'wait', 'Batas '.$tgl($p->batas_surat_balasan)],
+                        'surat_balasan' => ['Koordinasi petugas', 'wait', 'Hubungi pemohon'],
+                        'koordinasi' => ['Perlu kontrak', 'info', 'Unggah kontrak'],
+                        'kontrak' => ['Kontrak & pembayaran', 'info', 'Menunggu pemohon'],
+                        'pembayaran' => ['Menunggu pembayaran', 'info', 'Pembayaran dibuka'],
+                        default => ['Serah terima', 'info', $tgl($p->serahTerimaTerakhir?->jadwal)],
+                    },
+                };
+            @endphp
             <tr>
-                <td>{{ $p->no_permohonan }}</td>
-                <td>{{ $p->pengguna->nama_lengkap }}</td>
+                <td><b>{{ $p->no_permohonan }}</b><br><small>Dikirim {{ $tgl($p->tanggal_kirim) }}</small></td>
+                <td>{{ $p->pengguna->nama_lengkap }}<br><small>{{ $p->pengguna->no_hp }}</small></td>
                 <td>{{ $p->ringkasan }}</td>
-                <td>{{ $p->tahap->label() }}</td>
-                <td><span class="pill info">{{ $p->status->label() }}</span></td>
-                <td class="r"><a class="b b-o b-s" href="{{ route('admin.permohonan.show', $p) }}">Detail</a></td>
+                <td><span class="pill {{ $warna }}">{{ $pill }}</span></td>
+                <td>{{ \Illuminate\Support\Str::limit($tenggat, 40) }}</td>
+                <td class="r"><a class="b b-s {{ $berakhir ? 'b-o' : 'b-p' }}" href="{{ route('admin.permohonan.show', $p) }}">{{ $berakhir ? 'Detail' : 'Proses' }}</a></td>
             </tr>
         @empty
             <tr><td colspan="6">Belum ada permohonan.</td></tr>
         @endforelse
+        </tbody>
     </table></div>
-    <p>
-        @if ($items->previousPageUrl())<a href="{{ $items->previousPageUrl() }}">&laquo; Sebelumnya</a>@endif
-        Halaman {{ $items->currentPage() }} dari {{ $items->lastPage() }}
-        @if ($items->nextPageUrl())<a href="{{ $items->nextPageUrl() }}">Berikutnya &raquo;</a>@endif
-    </p>
-    </div>
+    {{ $items->links('partials.halaman') }}
+</div>
 @endsection

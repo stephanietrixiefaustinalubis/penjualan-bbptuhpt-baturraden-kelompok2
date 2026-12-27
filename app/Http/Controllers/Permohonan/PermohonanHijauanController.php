@@ -43,29 +43,21 @@ class PermohonanHijauanController extends Controller
 
         return view('permohonan.hijauan.data_diri', [
             'pengguna' => auth()->user(),
-            'produk' => $this->pilihan()->orderBy('nama_produk')->get(),
-            // '.awal' berisi isian lama saat mengajukan ulang.
-            'isian' => session(self::KUNCI, []) + session(self::KUNCI.'.awal', []),
+            'ktp' => session(self::KUNCI.'.berkas.ktp.0.asli'),
         ]);
     }
 
-    public function simpanDataDiri(DataDiriHijauanRequest $request)
+    public function simpanDataDiri(DataDiriHijauanRequest $request, BerkasSementara $sementara)
     {
         if (! session(self::KUNCI.'.setuju')) {
             return redirect()->route('permohonan.hijauan.syarat');
         }
 
-        $data = $request->validated();
-
-        if (! $this->pilihan()->whereKey($data['id_produk'])->exists()) {
-            return back()->withInput()->with('galat', 'Produk itu tidak bisa diajukan lewat alur hijauan.');
-        }
-
         // Tabel permohonan tidak punya kolom nomor HP dan alamat, jadi disimpan di akun.
-        auth()->user()->update(Arr::only($data, ['no_hp', 'alamat']));
+        auth()->user()->update($request->safe()->only(['no_hp', 'alamat']));
 
-        foreach (Arr::except($data, ['no_hp', 'alamat']) as $kolom => $nilai) {
-            session([self::KUNCI.".{$kolom}" => $nilai]);
+        if ($request->hasFile('ktp')) {
+            $sementara->simpan(self::KUNCI, 'ktp', [$request->file('ktp')]);
         }
 
         return redirect()->route('permohonan.hijauan.kelengkapan');
@@ -73,7 +65,7 @@ class PermohonanHijauanController extends Controller
 
     public function kelengkapan()
     {
-        if (! session(self::KUNCI.'.jumlah')) {
+        if (! session(self::KUNCI.'.berkas.ktp')) {
             return redirect()->route('permohonan.hijauan.data-diri');
         }
 
@@ -82,11 +74,11 @@ class PermohonanHijauanController extends Controller
 
     public function simpanKelengkapan(KelengkapanHijauanRequest $request, BerkasSementara $sementara)
     {
-        if (! session(self::KUNCI.'.jumlah')) {
+        if (! session(self::KUNCI.'.berkas.ktp')) {
             return redirect()->route('permohonan.hijauan.data-diri');
         }
 
-        foreach (['surat_permohonan', 'ktp', 'perkumpulan', 'kandang'] as $nama) {
+        foreach (['surat_permohonan', 'perkumpulan', 'kandang'] as $nama) {
             if ($request->hasFile($nama)) {
                 $sementara->simpan(self::KUNCI, $nama, Arr::wrap($request->file($nama)));
             }
@@ -102,8 +94,9 @@ class PermohonanHijauanController extends Controller
         }
 
         return view('permohonan.hijauan.pengajuan', [
-            'isian' => session(self::KUNCI),
-            'item' => $this->pilihan()->find(session(self::KUNCI.'.id_produk')),
+            // '.awal' berisi isian lama saat mengajukan ulang.
+            'isian' => session(self::KUNCI, []) + session(self::KUNCI.'.awal', []),
+            'produk' => $this->pilihan()->with('varianHarga', 'fotoProduk', 'kategori')->orderBy('id_produk')->get(),
             'pengguna' => auth()->user(),
         ]);
     }
@@ -114,11 +107,11 @@ class PermohonanHijauanController extends Controller
             return redirect()->route('permohonan.hijauan.kelengkapan')->with('galat', 'Data belum lengkap.');
         }
 
-        $isian = session(self::KUNCI);
+        $isian = $request->validated();
         $produk = $this->pilihan()->find($isian['id_produk']);
 
         if (! $produk) {
-            return redirect()->route('permohonan.hijauan.data-diri')->with('galat', 'Produk sudah tidak tersedia.');
+            return back()->withInput()->with('galat', 'Produk itu tidak bisa diajukan lewat alur hijauan.');
         }
 
         $permohonan = $service->buat([
@@ -128,7 +121,7 @@ class PermohonanHijauanController extends Controller
             'jumlah' => $isian['jumlah'],
             'satuan' => $produk->satuan,
             'catatan' => $isian['catatan'] ?? null,
-        ], $isian['berkas']);
+        ], session(self::KUNCI.'.berkas'));
 
         session()->forget(self::KUNCI);
 
@@ -139,8 +132,7 @@ class PermohonanHijauanController extends Controller
     {
         $berkas = session(self::KUNCI.'.berkas', []);
 
-        return session(self::KUNCI.'.jumlah')
-            && isset($berkas['surat_permohonan'], $berkas['ktp'], $berkas['kandang']);
+        return isset($berkas['surat_permohonan'], $berkas['ktp'], $berkas['kandang']);
     }
 
     private function pilihan()
