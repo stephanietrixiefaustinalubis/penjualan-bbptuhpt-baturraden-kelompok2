@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pengguna\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Pengguna\SimpanPelangganRequest;
 use App\Models\Pengguna;
 use App\Support\StatusBisnis;
 use Illuminate\Database\QueryException;
@@ -45,6 +46,41 @@ class PelangganController extends Controller
             ->pluck('total', 'id_pengguna');
 
         return view('admin.pelanggan.index', compact('items', 'cari', 'jumlahPesanan', 'jumlahPermohonan', 'totalLunas'));
+    }
+
+    /** Form tambah pelanggan. */
+    public function create()
+    {
+        return view('admin.pelanggan.form', ['item' => new Pengguna]);
+    }
+
+    public function store(SimpanPelangganRequest $request)
+    {
+        // Peran dan status ditentukan di server, bukan dari isian form.
+        Pengguna::create($request->validated() + ['peran' => 'pelanggan', 'status_akun' => 'aktif']);
+
+        return redirect()->route('admin.pelanggan.index')->with('sukses', 'Pelanggan berhasil ditambahkan.');
+    }
+
+    /** Form ubah data pelanggan. */
+    public function edit(Pengguna $pengguna)
+    {
+        $this->pastikanPelanggan($pengguna);
+
+        return view('admin.pelanggan.form', ['item' => $pengguna]);
+    }
+
+    public function perbarui(SimpanPelangganRequest $request, Pengguna $pengguna)
+    {
+        $this->pastikanPelanggan($pengguna);
+
+        $data = $request->validated();
+        if (empty($data['kata_sandi'])) {
+            unset($data['kata_sandi']);
+        }
+        $pengguna->update($data);
+
+        return redirect()->route('admin.pelanggan.show', $pengguna)->with('sukses', 'Data pelanggan diperbarui.');
     }
 
     /** Detail pelanggan beserta riwayat pesanan dan permohonan. */

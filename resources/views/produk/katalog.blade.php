@@ -1,13 +1,24 @@
 @extends('layouts.app')
 
 @section('judul', 'Katalog Produk')
-@section('subjudul', 'Bibit ternak, hijauan pakan, dan produk olahan BBPTUHPT Baturraden.')
+
+@section('hero')
+    <div class="page-title">
+        <div class="crumb"><a href="{{ route('beranda') }}">Beranda</a><span>/</span><b>Katalog</b></div>
+        <h1>Katalog</h1>
+        <p>Pilih bibit ternak dan hijauan pakan.</p>
+    </div>
+@endsection
 
 @section('isi')
 <form method="GET" action="{{ route('katalog') }}" class="card search">
-    <input class="input" type="search" name="cari" value="{{ $cari }}" placeholder="Cari bibit atau pakan">
+    <label class="field">@include('partials.ikon', ['n' => 'cari'])<input type="search" name="cari" value="{{ $cari }}" placeholder="Cari bibit atau pakan"></label>
     @if ($idKategori)<input type="hidden" name="kategori" value="{{ $idKategori }}">@endif
-    <button type="submit" class="btn btn-p btn-s">Cari</button>
+    <select class="select" name="urut" onchange="this.form.submit()" aria-label="Urutkan">
+        @foreach (['kategori' => 'Urutkan: Kategori', 'terbaru' => 'Urutkan: Terbaru', 'nama' => 'Urutkan: Nama A–Z'] as $nilai => $label)
+            <option value="{{ $nilai }}" @selected($urut === $nilai)>{{ $label }}</option>
+        @endforeach
+    </select>
 </form>
 
 <div class="chips">
@@ -18,32 +29,30 @@
 </div>
 
 <div class="sec-head">
-    <h2 class="h2" style="font-size:22px">Daftar Produk</h2>
+    <h2 class="h2" style="font-size:22px;margin:0">Daftar Produk</h2>
     <span class="sub">Menampilkan {{ $items->total() }} produk</span>
 </div>
 
 <div class="pgrid">
     @forelse ($items as $p)
-        @php($foto = $p->fotoProduk->first())
-        <article class="card pcard">
-            <a class="pimg" href="{{ route('produk.detail', $p) }}" aria-label="Foto {{ $p->nama_produk }}"
-               @if ($foto) style="background-image:url('{{ asset('storage/'.$foto->nama_file) }}')" @endif>
-                <span class="badge light">{{ $p->kategori->nama_kategori }}</span>
-            </a>
-            <div class="pbody">
-                <a class="pname" href="{{ route('produk.detail', $p) }}">{{ $p->nama_produk }}</a>
-                <p class="pdesc">{{ \Illuminate\Support\Str::limit($p->deskripsi, 90) }}</p>
-                <div class="stock"><i class="dot"></i>Stok {{ $p->stok }} {{ $p->satuan }}</div>
-                @if ($p->varianHarga->isNotEmpty())
-                    <div class="price">Rp {{ number_format((float) $p->varianHarga->min('harga'), 0, ',', '.') }}<small>/{{ $p->satuan }}</small></div>
-                @endif
-                <div class="prow"><a class="btn btn-p btn-s" href="{{ route('produk.detail', $p) }}">Detail</a></div>
-            </div>
-        </article>
+        @include('produk.partials.kartu')
     @empty
         <p class="sub">Belum ada produk yang cocok.</p>
     @endforelse
 </div>
 
-<div style="margin-top:20px">{{ $items->links() }}</div>
+{{ $items->links('partials.halaman') }}
+
+@auth
+    @if ($jumlahKeranjang)
+        <div class="banner" style="background-color:#1F2D13;background-image:none;padding:22px 28px">
+            <div style="font-size:16px;font-weight:700">Keranjang kamu: {{ $jumlahKeranjang }} item</div>
+            <a class="btn btn-light btn-s" href="{{ route('keranjang.index') }}">Lihat Keranjang</a>
+        </div>
+    @endif
+    @foreach ($items as $p)
+        @if ($p->cara_jual === 'pesan') @include('produk.partials.popup') @endif
+    @endforeach
+    @include('produk.partials.popup_js')
+@endauth
 @endsection

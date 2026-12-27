@@ -55,5 +55,63 @@ class ProdukSeeder extends Seeder
                 }
             }
         }
+
+        $this->lengkapiBibit();
+    }
+
+    /** Deskripsi lengkap dan tabel harga per umur untuk 3 produk bibit (wireframe detail). */
+    private function lengkapiBibit(): void
+    {
+        $data = [
+            'BBP-SPR-001' => [
+                'Sapi perah ras Friesian Holstein (FH) ini merupakan keturunan hasil Inseminasi Buatan (IB) dari pejantan unggul asal Selandia Baru dan indukan lokal Lembang. Saat ini sapi berada dalam kondisi sehat, aktif, pada periode laktasi kedua dengan bobot sekitar 480 kg dan mampu memproduksi rata-rata 18 liter susu per hari. Pakan harian berupa 40 kg hijauan segar (rumput gajah/odot) dan 7 kg konsentrat tinggi protein.',
+                [
+                    ['6 – 8 bulan', 6000000, 7500000],
+                    ['> 8 – 10 bulan', 8000000, 9500000],
+                    ['> 10 – 12 bulan', 9000000, 10500000],
+                    ['> 12 – 14 bulan', 11000000, 12500000],
+                    ['> 14 – 16 bulan', 13000000, 14500000],
+                ],
+            ],
+            'BBP-KSA-001' => [
+                'Kambing perah ras Saanen ini merupakan keturunan hasil persilangan pejantan impor asal Australia dengan indukan Saanen lokal unggulan asal Turi, Sleman. Saat ini kambing berada dalam kondisi sehat, lincah, dan sedang memasuki masa laktasi pertama dengan bobot badan sekitar 45 kg serta mampu memproduksi susu rata-rata 2,5 liter per hari. Kebutuhan pakan hariannya dipenuhi melalui pemberian 4 kg hijauan segar (daun kaliandra, indigofera, dan rumput odot), 0,8 kg konsentrat khusus kambing perah, serta air minum yang tersedia secara tidak terbatas.',
+                [
+                    ['4 – 6 bulan', 5000000, 5500000],
+                    ['> 6 – 8 bulan', 6000000, 6500000],
+                    ['> 8 – 12 bulan', 8000000, 8500000],
+                    ['> 12 – 18 bulan', 10000000, 10500000],
+                    ['> 18 – 24 bulan', 12000000, 12500000],
+                ],
+            ],
+            'BBP-KPE-001' => [
+                'Kambing perah Peranakan Etawa (PE) ini merupakan hasil persilangan kambing Etawa dengan kambing lokal yang dikenal tangguh, mudah beradaptasi, dan produktif menghasilkan susu. Saat ini kambing berada dalam kondisi sehat dan aktif dengan bobot sekitar 25 kg pada umur 8 – 12 bulan. Pakan harian berupa hijauan segar dan konsentrat khusus kambing perah, dengan pemeriksaan kesehatan serta pemberian obat cacing secara berkala.',
+                [
+                    ['4 – 6 bulan', 1500000],
+                    ['> 6 – 8 bulan', 2000000],
+                    ['> 8 – 12 bulan', 2500000],
+                    ['> 12 – 18 bulan', 3000000],
+                    ['> 18 – 24 bulan', 4000000],
+                ],
+            ],
+        ];
+
+        foreach ($data as $sku => [$deskripsi, $tabel]) {
+            $produk = Produk::where('sku', $sku)->first();
+            if (! $produk) {
+                continue;
+            }
+
+            $produk->update(['deskripsi' => $deskripsi]);
+            $produk->varianHarga()->delete();
+
+            foreach ($tabel as $baris) {
+                if (count($baris) === 3) {
+                    $produk->varianHarga()->create(['jenis_kelamin' => 'betina', 'rentang_umur' => $baris[0], 'harga' => $baris[1]]);
+                    $produk->varianHarga()->create(['jenis_kelamin' => 'jantan', 'rentang_umur' => $baris[0], 'harga' => $baris[2]]);
+                } else {
+                    $produk->varianHarga()->create(['rentang_umur' => $baris[0], 'harga' => $baris[1]]);
+                }
+            }
+        }
     }
 }

@@ -10,7 +10,6 @@ use App\Http\Controllers\Pesanan\PesananController;
 use App\Http\Middleware\PastikanPeran;
 use Illuminate\Support\Facades\Route;
 
-
 // Modul 3 - Pesanan (Anggota 3)
 
 Route::middleware('auth')->group(function () {
@@ -26,8 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/pesanan/{pesanan}/dibuat', [PesananController::class, 'dibuat'])->name('pesanan.dibuat');   // 06
     Route::get('/pesanan/{pesanan}/pembayaran', [PembayaranController::class, 'show'])->name('pembayaran.show'); // 07
     Route::post('/pesanan/{pesanan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
+    Route::post('/pesanan/{pesanan}/konfirmasi', [PesananController::class, 'konfirmasi'])->name('pesanan.konfirmasi'); // 08-pickup/dikirim
     Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');     // 08-batal
-    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');              // 08
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');    // 08
 });
 
 Route::prefix('admin')->name('admin.')
@@ -40,6 +40,7 @@ Route::prefix('admin')->name('admin.')
         Route::post('/pesanan/{pesanan}/pengiriman', [PesananAdminController::class, 'pengiriman'])->name('pesanan.pengiriman');
 
         Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');  // 26
+        Route::get('/transaksi/{pembayaran}/bukti', [TransaksiController::class, 'bukti'])->name('transaksi.bukti');
         Route::post('/transaksi/{pembayaran}/verifikasi', [TransaksiController::class, 'verifikasi'])->name('transaksi.verifikasi');
         Route::post('/transaksi/{pembayaran}/tolak', [TransaksiController::class, 'tolak'])->name('transaksi.tolak');
 
@@ -48,4 +49,3 @@ Route::prefix('admin')->name('admin.')
         Route::put('/ekspedisi/{ekspedisi}', [EkspedisiController::class, 'update'])->name('ekspedisi.update');
         Route::delete('/ekspedisi/{ekspedisi}', [EkspedisiController::class, 'destroy'])->name('ekspedisi.destroy');
     });
-
