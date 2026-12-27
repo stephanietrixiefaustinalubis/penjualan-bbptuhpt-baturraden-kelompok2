@@ -8,6 +8,7 @@ use App\Models\ItemKeranjang;
 use App\Models\Keranjang;
 use App\Models\Produk;
 use App\Services\Pesanan\HargaProduk;
+use App\Support\IsiProduk;
 use Illuminate\Http\Request;
 
 // Modul 3. Keranjang (wireframe 04, FR-3.1).
@@ -42,6 +43,10 @@ class KeranjangController extends Controller
         ]);
         $jumlah = (int) $item->jumlah + (int) $data['jumlah'];
 
+        if ($jumlah < $this->minimal($produk)) {
+            return back()->with('galat', "Minimal order {$produk->nama_produk} ".$this->minimal($produk)." {$produk->satuan}.");
+        }
+
         if ($jumlah > $produk->stok) {
             return back()->with('galat', "Stok {$produk->nama_produk} tinggal {$produk->stok}.");
         }
@@ -56,6 +61,10 @@ class KeranjangController extends Controller
     {
         $this->pastikanMilikSendiri($item);
         $data = $request->validate(['jumlah' => ['required', 'integer', 'min:1']]);
+
+        if ($data['jumlah'] < $this->minimal($item->produk)) {
+            return back()->with('galat', "Minimal order {$item->produk->nama_produk} ".$this->minimal($item->produk)." {$item->produk->satuan}.");
+        }
 
         if ($data['jumlah'] > $item->produk->stok) {
             return back()->with('galat', "Stok {$item->produk->nama_produk} tinggal {$item->produk->stok}.");
@@ -72,6 +81,12 @@ class KeranjangController extends Controller
         $item->delete();
 
         return back()->with('sukses', 'Item dihapus.');
+    }
+
+    /** Minimal order diatur Modul 2 (IsiProduk). Selama file itu belum ada, minimalnya 1. */
+    private function minimal(Produk $produk): int
+    {
+        return class_exists(IsiProduk::class) ? IsiProduk::minimal($produk) : 1;
     }
 
     private function keranjang(): Keranjang
