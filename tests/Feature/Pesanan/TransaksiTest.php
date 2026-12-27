@@ -33,7 +33,7 @@ class TransaksiTest extends TestCase
             'metode' => 'transfer', 'file_bukti' => UploadedFile::fake()->create('bukti.pdf', 100, 'application/pdf'),
         ]);
         $bayar = Pembayaran::firstOrFail();
-        $this->get(route('pembayaran.show', $pesanan))->assertOk()->assertSee('diperiksa admin');
+        $this->get(route('pembayaran.show', $pesanan))->assertOk()->assertSee('Menunggu verifikasi admin');
 
         $this->actingAs($this->akun());
         $this->get(route('admin.transaksi.index'))->assertOk()->assertSee($bayar->kode_transaksi);
