@@ -92,7 +92,7 @@
         <p class="sub">Mengenal Lebih Dekat Balai Besar Pembibitan Ternak Unggul dan Hijauan Pakan Ternak Baturraden</p>
         <div class="prof">
             <div class="card vidc">
-                <div class="vid" style="background-image:url('{{ asset('img/video.jpg') }}')"><span class="play"></span></div>
+            <div class="vid" role="img" aria-label="Kawanan sapi perah di padang rumput" style="background-image:url('{{ asset('img/profil.jpg') }}')"></div>
                 <p>BBPTUHPT Baturraden merupakan Unit Pelaksana Teknis Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian. Institusi ini berfokus pada penyediaan bibit unggul sapi perah dan kambing perah di Indonesia. Dalam menjalankan tugasnya, BBPTUHPT Baturraden didukung oleh sumber daya manusia yang profesional dan disiplin. Komitmennya adalah menghasilkan bibit ternak dan hijauan pakan berkualitas, berdaya saing, serta berkelanjutan sesuai standar mutu.</p>
             </div>
             @if ($unggulan)

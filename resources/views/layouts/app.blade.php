@@ -131,5 +131,6 @@
 })();
 </script>
 @endauth
+@include('partials.konfirmasi')
 </body>
 </html>
