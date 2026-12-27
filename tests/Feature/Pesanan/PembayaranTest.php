@@ -32,7 +32,7 @@ class PembayaranTest extends TestCase
 
         $this->assertDatabaseCount('pembayaran', 1);
         Storage::disk('local')->assertExists(Pembayaran::firstOrFail()->file_bukti);
-        $this->get(route('pembayaran.show', $pesanan))->assertOk()->assertSee('diperiksa admin');
+        $this->get(route('pembayaran.show', $pesanan))->assertOk()->assertSee('Menunggu verifikasi admin');
     }
 
     public function test_lewat_batas_bayar_tidak_bisa_membayar(): void
@@ -41,7 +41,7 @@ class PembayaranTest extends TestCase
         $this->setujui($pesanan);
         $this->travel(2)->days();
 
-        $this->get(route('pembayaran.show', $pesanan))->assertOk()->assertSee('sudah lewat');
+        $this->get(route('pembayaran.show', $pesanan))->assertOk()->assertSee('sudah habis');
         $this->post(route('pembayaran.store', $pesanan), ['metode' => 'cod'])->assertSessionHas('galat');
         $this->assertDatabaseCount('pembayaran', 0);
     }
