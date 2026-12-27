@@ -2760,3 +2760,79 @@ footer {
 
 .kv b, .kv dd { overflow-wrap: anywhere; min-width: 0; }
 .tbl td, .tbl th { padding-left: 9px; padding-right: 9px; }
+
+
+/* ===== Pop-up konfirmasi ===== */
+#popup-konfirmasi {
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    max-width: 420px;
+    margin: auto;
+    padding: 28px;
+    border: 0;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(15, 24, 10, .35);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    text-align: center;
+}
+
+#popup-konfirmasi::backdrop {
+    background: rgba(15, 24, 10, .58);
+}
+
+#popup-konfirmasi .popup-ikon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #e4e5cf;
+    color: #384929;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+#popup-konfirmasi h2 {
+    margin: 0 0 6px;
+    color: #1f2d13;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#popup-konfirmasi p {
+    margin: 0 0 22px;
+    color: #6b6046;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#popup-konfirmasi .popup-tombol {
+    display: flex;
+    gap: 10px;
+}
+
+#popup-konfirmasi .popup-tombol button {
+    flex: 1;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid #384929;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#popup-konfirmasi #popup-batal {
+    background: #fff;
+    color: #384929;
+}
+
+#popup-konfirmasi #popup-ya {
+    background: #384929;
+    color: #fff;
+}
