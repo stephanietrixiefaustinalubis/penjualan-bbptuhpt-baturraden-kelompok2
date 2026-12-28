@@ -1,85 +1,101 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Pesanan;
 
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Pesanan\TambahKeranjangRequest;
 use App\Models\ItemKeranjang;
 use App\Models\Keranjang;
+use App\Models\Produk;
+use App\Services\Pesanan\HargaProduk;
+use App\Support\IsiProduk;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
+// Modul 3. Keranjang (wireframe 04, FR-3.1).
 class KeranjangController extends Controller
 {
-    public function index()
+    public function index(HargaProduk $harga)
     {
-        $keranjang = Keranjang::firstOrCreate(['id_pengguna' => Auth::id()]);
-        $item = $keranjang->item()->with('produk')->get();
+        $items = $this->keranjang()->itemKeranjang()->with('produk.varianHarga', 'produk.fotoProduk')->get()
+            ->each(fn ($i) => $i->harga = $harga->untuk($i->produk, $i->ukuran, $i->rasa) ?? 0);
+        $subtotal = $items->sum(fn ($i) => $i->harga * $i->jumlah);
 
-        // Harga ditampilkan dari varian_harga, bukan dari input pengguna
-        $item->each(fn ($i) => $i->harga = self::hargaSatuan($i));
-        $total = $item->sum(fn ($i) => $i->harga * $i->jumlah);
-
-        return view('keranjang.index', compact('item', 'total'));
+        return view('keranjang.index', compact('items', 'subtotal'));
     }
 
-    public function store(Request $request)
+    public function store(TambahKeranjangRequest $request, HargaProduk $harga)
     {
-        $data = $request->validate([
-            'id_produk' => ['required', 'exists:produk,id_produk'],
-            'ukuran' => ['nullable', 'string', 'max:50'],
-            'rasa' => ['nullable', 'string', 'max:50'],
-            'jumlah' => ['required', 'integer', 'min:1'],
-        ]);
+        $data = $request->validated();
+        $produk = Produk::with('varianHarga')->findOrFail($data['id_produk']);
+        $ukuran = $data['ukuran'] ?? null;
+        $rasa = $data['rasa'] ?? null;
 
-        $keranjang = Keranjang::firstOrCreate(['id_pengguna' => Auth::id()]);
-
-        $item = $keranjang->item()
-            ->where('id_produk', $data['id_produk'])
-            ->where('ukuran', $data['ukuran'] ?? null)
-            ->where('rasa', $data['rasa'] ?? null)
-            ->first();
-
-        if ($item) {
-            $item->increment('jumlah', $data['jumlah']);
-        } else {
-            $keranjang->item()->create($data);
+        if ($produk->cara_jual !== 'pesan' || ! $produk->status_aktif) {
+            return back()->with('galat', 'Produk ini tidak bisa dipesan lewat keranjang.');
+        }
+        if ($harga->untuk($produk, $ukuran, $rasa) === null) {
+            return back()->with('galat', 'Varian yang dipilih tidak tersedia.');
         }
 
-        return redirect()->route('keranjang.index')
-            ->with('success', 'Produk ditambahkan ke keranjang.');
+        // Varian yang sama digabung jumlahnya, bukan dibuat baris baru.
+        $item = $this->keranjang()->itemKeranjang()->firstOrNew([
+            'id_produk' => $produk->id_produk, 'ukuran' => $ukuran, 'rasa' => $rasa,
+        ]);
+        $jumlah = (int) $item->jumlah + (int) $data['jumlah'];
+
+        if ($jumlah < $this->minimal($produk)) {
+            return back()->with('galat', "Minimal order {$produk->nama_produk} ".$this->minimal($produk)." {$produk->satuan}.");
+        }
+
+        if ($jumlah > $produk->stok) {
+            return back()->with('galat', "Stok {$produk->nama_produk} tinggal {$produk->stok}.");
+        }
+
+        $item->jumlah = $jumlah;
+        $item->save();
+
+        return redirect()->route('keranjang.index')->with('sukses', 'Masuk ke keranjang.');
     }
 
-    public function update(Request $request, ItemKeranjang $itemKeranjang)
+    public function update(Request $request, ItemKeranjang $item)
     {
-        $this->pastikanMilikSendiri($itemKeranjang);
+        $this->pastikanMilikSendiri($item);
         $data = $request->validate(['jumlah' => ['required', 'integer', 'min:1']]);
-        $itemKeranjang->update($data);
 
-        return back()->with('success', 'Jumlah diperbarui.');
+        if ($data['jumlah'] < $this->minimal($item->produk)) {
+            return back()->with('galat', "Minimal order {$item->produk->nama_produk} ".$this->minimal($item->produk)." {$item->produk->satuan}.");
+        }
+
+        if ($data['jumlah'] > $item->produk->stok) {
+            return back()->with('galat', "Stok {$item->produk->nama_produk} tinggal {$item->produk->stok}.");
+        }
+
+        $item->update($data);
+
+        return back()->with('sukses', 'Jumlah diperbarui.');
     }
 
-    public function destroy(ItemKeranjang $itemKeranjang)
+    public function destroy(ItemKeranjang $item)
     {
-        $this->pastikanMilikSendiri($itemKeranjang);
-        $itemKeranjang->delete();
+        $this->pastikanMilikSendiri($item);
+        $item->delete();
 
-        return back()->with('success', 'Item dihapus dari keranjang.');
+        return back()->with('sukses', 'Item dihapus.');
+    }
+
+    /** Minimal order diatur Modul 2 (IsiProduk). Selama file itu belum ada, minimalnya 1. */
+    private function minimal(Produk $produk): int
+    {
+        return class_exists(IsiProduk::class) ? IsiProduk::minimal($produk) : 1;
+    }
+
+    private function keranjang(): Keranjang
+    {
+        return Keranjang::firstOrCreate(['id_pengguna' => auth()->id()]);
     }
 
     private function pastikanMilikSendiri(ItemKeranjang $item): void
     {
-        abort_unless($item->keranjang->id_pengguna === Auth::id(), 403);
-    }
-
-    // Dipakai juga oleh PesananController
-    public static function hargaSatuan(ItemKeranjang $item): float
-    {
-        $query = DB::table('varian_harga')->where('id_produk', $item->id_produk);
-        if ($item->ukuran) $query->where('ukuran', $item->ukuran);
-        if ($item->rasa) $query->where('rasa', $item->rasa);
-
-        $varian = $query->first();
-
-        return $varian ? (float) $varian->harga + (float) $varian->tambahan_harga : 0.0;
+        abort_unless($item->keranjang->id_pengguna === auth()->id(), 403);
     }
 }

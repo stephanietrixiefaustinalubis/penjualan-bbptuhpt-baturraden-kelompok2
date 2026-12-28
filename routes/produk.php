@@ -17,6 +17,8 @@ Route::prefix('admin')->name('admin.')
     ->middleware(['auth', PastikanPeran::class.':admin,petugas'])
     ->group(function () {
         Route::resource('produk', ProdukController::class)->except('show');  // 27, 28
+        // hapus satu foto milik satu produk
+        Route::delete('/produk/{produk}/foto/{foto}', [ProdukController::class, 'hapusFoto'])->name('produk.foto.destroy');
 
         Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');  // 35
         Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
