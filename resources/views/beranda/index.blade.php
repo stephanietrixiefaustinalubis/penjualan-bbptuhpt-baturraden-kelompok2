@@ -20,10 +20,12 @@
     @php
         $teks = [
             'Bibit Sapi' => ['Sapi Perah', 'Bibit sapi perah Friesian Holstein.'],
-            'Bibit Kambing' => ['Kambing Perah Saanen', 'Bibit kambing perah untuk produksi susu.'],
-            'Hijauan Pakan' => ['Rumput Odot', 'Hijauan pakan segar berkualitas.'],
+            'Bibit Kambing' => ['Kambing Perah', 'Bibit kambing perah untuk produksi susu.'],
+            'Hijauan Pakan' => ['Hijauan Pakan', 'Hijauan pakan segar berkualitas.'],
         ];
         $ternak = $kategori->reject(fn ($k) => $k->olahan)->values();
+
+        $kartuKategori = $ternak->concat($kategori->filter(fn ($k) => $k->olahan)->take(1));
     @endphp
 
     <div class="blok-cari">
@@ -64,14 +66,19 @@
             </div>
             <a class="more" href="{{ route('katalog') }}">Lihat semua katalog →</a>
         </div>
-        <div class="cats" style="margin-top:22px">
-            @forelse ($ternak as $k)
+        <div class="cats" style="margin-top:22px; grid-template-columns:repeat(4, minmax(0, 1fr))">
+            @forelse ($kartuKategori as $k)
+                @php
+                    [$judulKartu, $ketKartu] = $k->olahan
+                        ? ['Produk Olahan', 'Susu dan yogurt segar.']
+                        : ($teks[$k->nama_kategori] ?? [$k->nama_kategori, '']);
+                @endphp
                 <a class="cat" href="{{ route('katalog', ['kategori' => $k->id_kategori]) }}"
-                   style="background-image:url('{{ asset('img/kategori-'.(($loop->index % 3) + 1).'.jpg') }}')">
+                   style="background-image:url('{{ asset('img/kategori-'.$loop->iteration.'.jpg') }}')">
                     <span class="badge light tag">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                     <div class="lab">
-                        <h3>{{ $teks[$k->nama_kategori][0] ?? $k->nama_kategori }}</h3>
-                        @isset($teks[$k->nama_kategori])<p>{{ $teks[$k->nama_kategori][1] }}</p>@endisset
+                        <h3>{{ $judulKartu }}</h3>
+                        <p>{{ $ketKartu }}</p>
                         <span>Lihat katalog →</span>
                     </div>
                 </a>
@@ -90,14 +97,11 @@
     <section>
         <h2 class="h2">Profil BBPTUHPT Baturraden 2026</h2>
         <p class="sub">Mengenal Lebih Dekat Balai Besar Pembibitan Ternak Unggul dan Hijauan Pakan Ternak Baturraden</p>
-        <div class="prof">
+        <div class="prof" style="grid-template-columns:1fr">
             <div class="card vidc">
-            <div class="vid" role="img" aria-label="Kawanan sapi perah di padang rumput" style="background-image:url('{{ asset('img/profil.jpg') }}')"></div>
-                <p>BBPTUHPT Baturraden merupakan Unit Pelaksana Teknis Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian. Institusi ini berfokus pada penyediaan bibit unggul sapi perah dan kambing perah di Indonesia. Dalam menjalankan tugasnya, BBPTUHPT Baturraden didukung oleh sumber daya manusia yang profesional dan disiplin. Komitmennya adalah menghasilkan bibit ternak dan hijauan pakan berkualitas, berdaya saing, serta berkelanjutan sesuai standar mutu.</p>
+                <div class="vid" role="img" aria-label="Kawanan sapi perah di padang rumput" style="height:420px; background-image:url('{{ asset('img/profil.jpg') }}')"></div>
+                <p>BBPTUHPT Baturraden adalah Balai Besar Pembibitan Ternak Unggul dan HPT yang merupakan salah satu Unit Pelaksana Teknis Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian. Institusi ini berfokus pada penyediaan bibit unggul sapi perah dan kambing perah di Indonesia. Dalam menjalankan tugasnya, BBPTUHPT Baturraden didukung oleh sumber daya manusia yang profesional dan disiplin. Komitmennya adalah menghasilkan bibit ternak dan hijauan pakan berkualitas, berdaya saing, serta berkelanjutan sesuai standar mutu.</p>
             </div>
-            @if ($unggulan)
-                <div style="align-self:start">@include('produk.partials.kartu', ['p' => $unggulan])</div>
-            @endif
         </div>
     </section>
 
@@ -132,10 +136,4 @@
             <a class="btn btn-wa" href="{{ route('masuk') }}">Masuk untuk Chat Admin</a>
         @endauth
     </div>
-    @if ($unggulan)
-        @auth
-            @include('produk.partials.popup', ['p' => $unggulan])
-            @include('produk.partials.popup_js')
-        @endauth
-    @endif
 @endsection
