@@ -113,6 +113,13 @@
             </form>
         @endif
 
+        @if ($item->status === 'Disetujui' && ! $lanjutan)
+            <div class="card">
+                <div class="ch"><h2>Status &amp; antrean</h2></div>
+                <p>Menunggu pelanggan memilih COD, atau pembayaran transfernya diverifikasi di menu Transaksi.</p>
+            </div>
+        @endif
+
         @if ($lanjutan)
             <form method="POST" action="{{ route('admin.pesanan.pengiriman', $item) }}" class="card">
                 @csrf
@@ -130,12 +137,12 @@
                 @if ($item->metode_pengiriman === 'ekspedisi')
                     <div class="fld">
                         <label for="no_resi">No. resi</label>
-                        <input class="inp" id="no_resi" name="no_resi" value="{{ $item->no_resi }}">
+                        <input class="inp" id="no_resi" name="no_resi" placeholder="Otomatis jika dikosongkan" placeholder="Otomatis jika dikosongkan" value="{{ $item->no_resi }}">
                     </div>
                 @else
                     <div class="fld">
                         <label for="no_antrean">No. antrean</label>
-                        <input class="inp" id="no_antrean" name="no_antrean" value="{{ $item->no_antrean }}">
+                        <input class="inp" id="no_antrean" name="no_antrean" placeholder="Otomatis jika dikosongkan" placeholder="Otomatis jika dikosongkan" value="{{ $item->no_antrean }}">
                     </div>
                 @endif
 
