@@ -10,15 +10,14 @@
         <div class="note">Belum ada produk {{ $jenis }} yang bisa diajukan.</div>
     @elseif ($jenis === 'bibit')
         <p class="mini2">Cantumkan jenis dan jumlah bibit yang diminta <span class="rq">*</span></p>
-        <div class="f2">
-            <div class="fld"><label for="id_produk">Jenis bibit</label>
-                <select class="input" id="id_produk" name="id_produk">
-                    @foreach ($produk as $p)
-                        <option value="{{ $p->id_produk }}" data-umur='@json($p->varianHarga->pluck('rentang_umur')->filter()->unique()->values())' @selected($p->id_produk === $terpilih->id_produk)>{{ $p->nama_produk }}</option>
-                    @endforeach
-                </select></div>
-            <div class="fld"><label for="jumlah">Jumlah bibit</label><input class="input" id="jumlah" type="number" name="jumlah" min="1" value="{{ old('jumlah', $isian['jumlah'] ?? 1) }}" required></div>
+        @php($foto = $terpilih->fotoProduk->sortBy('urutan')->first())
+        <input type="hidden" name="id_produk" value="{{ $terpilih->id_produk }}">
+        <div class="pcx">
+            <span class="im" @if ($foto) style="background-image:url('{{ asset('storage/'.$foto->nama_file) }}')" @endif></span>
+            <div><b>{{ $terpilih->nama_produk }}</b><span class="bd">{{ $terpilih->kategori->nama_kategori }}</span></div>
+            <a class="gt" href="{{ route('katalog', ['kategori' => $terpilih->id_kategori]) }}">Ganti produk</a>
         </div>
+        <div class="fld"><label for="jumlah">Jumlah bibit</label><input class="input" id="jumlah" type="number" name="jumlah" min="1" value="{{ old('jumlah', $isian['jumlah'] ?? 1) }}" required></div>
         <div class="f2">
             <div class="fld"><label for="jenis_kelamin">Jenis kelamin</label>
                 <select class="input" id="jenis_kelamin" name="jenis_kelamin">
@@ -26,23 +25,16 @@
                         <option value="{{ $nilai }}" @selected(old('jenis_kelamin', $isian['jenis_kelamin'] ?? '') === $nilai)>{{ $label }}</option>
                     @endforeach
                 </select></div>
-            <div class="fld"><label for="umur">Umur</label><select class="input" id="umur" name="umur" data-lama="{{ old('umur', $isian['umur'] ?? '') }}"></select></div>
+            @php($daftarUmur = $terpilih->varianHarga->pluck('rentang_umur')->filter()->unique()->values())
+            <div class="fld"><label for="umur">Umur</label>
+                <select class="input" id="umur" name="umur">
+                    @forelse ($daftarUmur as $u)
+                        <option value="{{ $u }}" @selected(old('umur', $isian['umur'] ?? '') === $u)>{{ $u }}</option>
+                    @empty
+                        <option value="">Belum ditentukan</option>
+                    @endforelse
+                </select></div>
         </div>
-        <script>
-        (function () {
-            var p = document.getElementById('id_produk'), u = document.getElementById('umur');
-            function isi() {
-                var daftar = JSON.parse(p.options[p.selectedIndex].dataset.umur);
-                u.innerHTML = '';
-                (daftar.length ? daftar : ['']).forEach(function (x) {
-                    var o = new Option(x || 'Belum ditentukan', x);
-                    if (x === u.dataset.lama) o.selected = true;
-                    u.add(o);
-                });
-            }
-            p.addEventListener('change', isi); isi();
-        })();
-        </script>
     @else
         @php($foto = $terpilih->fotoProduk->sortBy('urutan')->first())
         <input type="hidden" name="id_produk" value="{{ $terpilih->id_produk }}">

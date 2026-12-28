@@ -28,7 +28,7 @@
         "Penjual"
       ]
     ],
-    "strip": [],
+    "strip": [["Stok","12 ekor"],["Umur","6 \u2013 16 bulan"],["Berat badan","480 kg"],["Jenis kelamin","Betina & jantan"],["Lokasi","Baturraden"]],
     "kv": [
       [
         "Kategori",
@@ -313,7 +313,7 @@
         "Penjual"
       ]
     ],
-    "strip": [],
+    "strip": [["Stok",""],["Lokasi","Baturraden"],["Harga",""]],
     "kv": [
       [
         "Kategori",
@@ -390,7 +390,7 @@
         "Penjual"
       ]
     ],
-    "strip": [],
+    "strip": [["Stok",""],["Lokasi","Baturraden"],["Harga",""]],
     "kv": [
       [
         "Kategori",
@@ -467,7 +467,7 @@
         "Penjual"
       ]
     ],
-    "strip": [],
+    "strip": [["Stok",""],["Lokasi","Baturraden"],["Harga",""]],
     "kv": [
       [
         "Kategori",

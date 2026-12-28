@@ -21,4 +21,18 @@ class UnggahBuktiRequest extends FormRequest
             'keterangan' => ['nullable', 'string', 'max:255'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'metode.required' => 'Pilih cara bayar dulu.',
+            'metode.in' => 'Cara bayar tidak dikenal.',
+            'file_bukti.required_if' => 'Unggah bukti transfer dulu.',
+            'file_bukti.file' => 'Bukti transfer harus berupa file.',
+            'file_bukti.uploaded' => 'Bukti transfer gagal diunggah. Ukuran maksimal 2 MB.',
+            'file_bukti.mimes' => 'Bukti transfer harus JPG, PNG, atau PDF.',
+            'file_bukti.max' => 'Ukuran bukti transfer maksimal 2 MB.',
+            'keterangan.max' => 'Keterangan maksimal 255 huruf.',
+        ];
+    }
 }
