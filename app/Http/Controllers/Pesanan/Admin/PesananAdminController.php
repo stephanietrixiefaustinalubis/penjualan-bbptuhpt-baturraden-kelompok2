@@ -110,10 +110,22 @@ class PesananAdminController extends Controller
         $pakaiEkspedisi = $pesanan->metode_pengiriman === 'ekspedisi';
 
         DB::transaction(function () use ($pesanan, $data, $pakaiEkspedisi, $bayar) {
+            // Isian admin dipakai dulu, lalu nomor lama. Kalau keduanya kosong, dibuat otomatis.
+            $resi = null;
+            $antrean = null;
+            if ($pakaiEkspedisi) {
+                $resi = $data['no_resi'] ?? $pesanan->no_resi;
+                if (! $resi && in_array($data['status'], ['Dikirim', 'Selesai'], true)) {
+                    $resi = 'BBP-'.now()->format('ymd').'-'.str_pad($pesanan->id_pesanan, 4, '0', STR_PAD_LEFT);
+                }
+            } else {
+                $antrean = $data['no_antrean'] ?? $pesanan->no_antrean ?? $this->antreanBaru();
+            }
+
             $pesanan->update([
                 'status'           => $data['status'],
-                'no_resi'          => $pakaiEkspedisi ? ($data['no_resi'] ?? null) : null,
-                'no_antrean'       => $pakaiEkspedisi ? null : ($data['no_antrean'] ?? null),
+                'no_resi'          => $resi,
+                'no_antrean'       => $antrean,
                 'estimasi_tanggal' => $data['estimasi_tanggal'] ?? null,
                 'jenis_estimasi'   => $pakaiEkspedisi ? 'kirim' : 'ambil',
             ]);
@@ -130,14 +142,30 @@ class PesananAdminController extends Controller
         return back()->with('sukses', 'Status pesanan diperbarui.');
     }
 
+    /** Nomor antrean berurutan per hari: A-261228-001, A-261228-002, dan seterusnya. */
+    private function antreanBaru(): string
+    {
+        $awalan = 'A-'.now()->format('ymd').'-';
+        $terakhir = Pesanan::where('no_antrean', 'like', $awalan.'%')->lockForUpdate()->max('no_antrean');
+        $urut = $terakhir ? (int) substr($terakhir, strlen($awalan)) + 1 : 1;
+
+        return $awalan.str_pad($urut, 3, '0', STR_PAD_LEFT);
+    }
+
     private function lanjutan(Pesanan $pesanan): array
     {
-        // COD tidak pernah berstatus Dibayar, jadi boleh lanjut dari Disetujui.
-        if ($pesanan->status === 'Disetujui'
-            && $pesanan->pembayaran()->where('metode', 'cod')->where('status', 'menunggu')->exists()) {
-            return ['Disiapkan', 'Dikirim', 'Selesai'];
+        // COD tidak pernah berstatus Dibayar, jadi boleh lanjut dari Disetujui,
+        // baik pembayarannya masih menunggu maupun sudah diverifikasi di Transaksi.
+        $pakaiCod = $pesanan->status === 'Disetujui'
+            && $pesanan->pembayaran()->where('metode', 'cod')->whereIn('status', ['menunggu', 'lunas'])->exists();
+
+        $pilihan = $pakaiCod ? ['Disiapkan', 'Dikirim', 'Selesai'] : (self::LANJUTAN[$pesanan->status] ?? []);
+
+        // Pesanan yang diambil sendiri tidak pernah berstatus Dikirim.
+        if ($pesanan->metode_pengiriman !== 'ekspedisi') {
+            $pilihan = array_values(array_diff($pilihan, ['Dikirim']));
         }
 
-        return self::LANJUTAN[$pesanan->status] ?? [];
+        return $pilihan;
     }
 }
