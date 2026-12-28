@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @php
@@ -57,6 +56,11 @@
                 <div class="sub" style="font-size:13px;margin:4px 0 0">
                     {{ $status === 'Dibatalkan' ? 'Pesanan dibatalkan. Stok dikembalikan dan admin sudah diberi tahu.' : 'Total '.$rp($item->total).' · '.$ket }}
                 </div>
+                @if ($item->estimasi_tanggal && ! in_array($status, ['Selesai', 'Ditolak', 'Dibatalkan'], true))
+                    <div style="font-size:14px;font-weight:700;color:#1F2D13;margin-top:6px">
+                        {{ $antar ? 'Estimasi tiba' : 'Estimasi siap diambil' }}: {{ $item->estimasi_tanggal->translatedFormat('d M Y') }}
+                    </div>
+                @endif
             </div>
 
             <div class="flexrow">
