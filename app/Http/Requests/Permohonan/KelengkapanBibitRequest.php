@@ -7,6 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class KelengkapanBibitRequest extends FormRequest
 {
+    use PesanIndonesia;
+
     public function authorize(): bool
     {
         return true; // peran sudah dijaga middleware di routes/permohonan.php

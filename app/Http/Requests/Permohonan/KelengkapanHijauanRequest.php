@@ -7,6 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 // Modul 4. Langkah 3 alur hijauan.
 class KelengkapanHijauanRequest extends FormRequest
 {
+    use PesanIndonesia;
+
     public function authorize(): bool
     {
         return true; // peran sudah dijaga middleware di routes/permohonan.php

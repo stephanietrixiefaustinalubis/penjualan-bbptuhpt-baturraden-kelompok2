@@ -23,7 +23,19 @@
     <form method="GET" class="bar">
         @if ($filter)<input type="hidden" name="filter" value="{{ $filter }}">@endif
         <input class="inp" name="cari" value="{{ $cari }}" placeholder="Cari kode, pemohon, atau bibit" style="max-width:320px">
+        <select class="inp" name="jenis" aria-label="Jenis" style="max-width:190px">
+            <option value="">Semua jenis</option>
+            <option value="bibit" @selected($jenis === 'bibit')>Bibit</option>
+            <option value="hijauan" @selected($jenis === 'hijauan')>Hijauan</option>
+        </select>
+        <select class="inp" name="tahap" aria-label="Tahap" style="max-width:220px">
+            <option value="">Semua tahap</option>
+            @foreach (\App\Enums\TahapPermohonan::cases() as $t)
+                <option value="{{ $t->value }}" @selected($tahap === $t->value)>{{ $t->label() }}</option>
+            @endforeach
+        </select>
         <button class="b b-p" type="submit">Cari</button>
+        @if ($jenis || $tahap || $cari)<a class="b b-o" href="{{ route('admin.permohonan.index') }}">Reset</a>@endif
     </form>
     <div class="tblw"><table class="tbl">
         <thead><tr><th>Permohonan</th><th>Pemohon</th><th>Bibit / Hijauan</th><th>Tahap</th><th>Tenggat</th><th></th></tr></thead>
