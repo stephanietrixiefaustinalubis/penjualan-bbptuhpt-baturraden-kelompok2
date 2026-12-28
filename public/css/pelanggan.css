@@ -51,7 +51,7 @@ svg {
   background-color: #1f2d13;
   background-repeat: no-repeat;
   border-radius: 0 0 36px 36px;
-  overflow: hidden;
+  overflow: visible;
 }
 .nav {
   display: flex;
