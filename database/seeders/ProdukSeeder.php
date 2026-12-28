@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\Kategori;
 use App\Models\Produk;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 // Modul 2. Data contoh mengikuti wireframe. Aman dijalankan berulang (firstOrCreate).
 class ProdukSeeder extends Seeder
@@ -57,6 +59,7 @@ class ProdukSeeder extends Seeder
         }
 
         $this->lengkapiBibit();
+        $this->pasangFoto();
     }
 
     /** Deskripsi lengkap dan tabel harga per umur untuk 3 produk bibit (wireframe detail). */
@@ -112,6 +115,35 @@ class ProdukSeeder extends Seeder
                     $produk->varianHarga()->create(['rentang_umur' => $baris[0], 'harga' => $baris[1]]);
                 }
             }
+        }
+    }
+
+    /**
+     * Pasang foto contoh untuk produk yang belum punya foto.
+     * File sumber ada di database/seeders/foto, nama file = slug nama produk.
+     */
+    private function pasangFoto(): void
+    {
+        foreach (Produk::with('fotoProduk')->get() as $produk) {
+            if ($produk->fotoProduk->isNotEmpty()) {
+                continue;
+            }
+
+            $slug = Str::slug($produk->nama_produk);
+            $sumber = glob(database_path('seeders/foto/'.$slug.'.*'));
+
+            if (! $sumber) {
+                continue;
+            }
+
+            $tujuan = 'produk/contoh-'.$slug.'.'.pathinfo($sumber[0], PATHINFO_EXTENSION);
+
+            Storage::disk('public')->put($tujuan, file_get_contents($sumber[0]));
+
+            $produk->fotoProduk()->forceCreate([
+                'nama_file' => $tujuan,
+                'urutan' => 1,
+            ]);
         }
     }
 }
