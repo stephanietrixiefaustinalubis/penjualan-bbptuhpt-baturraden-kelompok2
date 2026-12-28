@@ -7,6 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 // Modul 4.
 class KoordinasiRequest extends FormRequest
 {
+    use PesanIndonesia;
+
     public function authorize(): bool
     {
         return true;

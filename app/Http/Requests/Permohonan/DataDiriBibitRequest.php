@@ -6,6 +6,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class DataDiriBibitRequest extends FormRequest
 {
+    use PesanIndonesia;
+
     public function authorize(): bool
     {
         return true; 
