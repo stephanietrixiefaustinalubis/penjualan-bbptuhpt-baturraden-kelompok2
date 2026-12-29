@@ -1,2 +1,5 @@
+
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://bbptuhpt-baturraden.vercel.app/sitemap.xml
